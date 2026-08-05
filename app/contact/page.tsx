@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -42,8 +43,8 @@ export default function ContactPage() {
     <main className="contactPage">
       <div className="contactNoise" aria-hidden="true" />
       <nav className="contactNav">
-        <a className="brand" href="/">aki</a>
-        <a className="backLink" href="/">← Back home</a>
+        <Link className="brand" href="/">aki</Link>
+        <Link className="backLink" href="/">← Back home</Link>
       </nav>
 
       <section className="contactShell">

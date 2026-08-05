@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 const projects = [
   {
@@ -67,7 +67,37 @@ function ExternalArrow() {
 }
 
 export default function Home() {
-  const [activeTool, setActiveTool] = useState("Click a tool to see where it fits");
+  const [activeTool, setActiveTool] = useState<string | null>(null);
+  const activeToolDetail =
+    tools.find(([, name]) => name === activeTool)?.[2] ??
+    "Click a tool to see where it fits";
+
+  useEffect(() => {
+    document.documentElement.classList.add("motion-ready");
+    const sections = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("motion-ready");
+    };
+  }, []);
+
+  function moveProjectSpotlight(event: MouseEvent<HTMLAnchorElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  }
 
   return (
     <main className="site" id="top">
@@ -111,7 +141,7 @@ export default function Home() {
           </div>
         </header>
 
-        <section className="section" id="about">
+        <section className="section" id="about" data-reveal>
           <div className="sectionTitle">
             <span>01</span>
             <h2>About</h2>
@@ -124,14 +154,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="projects">
+        <section className="section" id="projects" data-reveal>
           <div className="sectionTitle titleWithLink">
             <div><span>02</span><h2>Projects</h2></div>
             <a href="https://github.com/Akixama" target="_blank" rel="noreferrer">View GitHub <ExternalArrow /></a>
           </div>
           <div className="projectList">
-            {projects.map((project) => (
-              <a className="projectCard" href={project.href} target="_blank" rel="noreferrer" key={project.name}>
+            {projects.map((project, index) => (
+              <a className="projectCard" href={project.href} target="_blank" rel="noreferrer" key={project.name} onMouseMove={moveProjectSpotlight}>
                 <div className="projectArt">
                   <img
                     className={`projectScreenshot ${project.imageClass}`}
@@ -139,6 +169,7 @@ export default function Home() {
                     alt={`${project.name} product interface`}
                   />
                   <span className="projectImageShade" aria-hidden="true" />
+                  <span className="projectIndex" aria-hidden="true">0{index + 1}</span>
                   <span className="projectStatus"><i />{project.status}</span>
                 </div>
                 <div className="projectBody">
@@ -154,14 +185,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="stack">
+        <section className="section" id="stack" data-reveal>
           <div className="sectionTitle titleWithLink">
             <div><span>03</span><h2>Tech Stack</h2></div>
-            <p>{activeTool}</p>
+            <p className="toolDescription" aria-live="polite">
+              {activeToolDetail}
+            </p>
           </div>
           <div className="toolGrid">
-            {tools.map(([mark, name, detail]) => (
-              <button key={name} onClick={() => setActiveTool(detail)} type="button">
+            {tools.map(([mark, name]) => (
+              <button
+                key={name}
+                onClick={() => setActiveTool(name)}
+                type="button"
+                aria-pressed={activeTool === name}
+              >
                 <span>{mark}</span>
                 <b>{name}</b>
               </button>
@@ -169,7 +207,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section quoteSection">
+        <section className="section quoteSection" data-reveal>
           <div className="sectionTitle"><span>04</span><h2>Words I Keep Close</h2></div>
           <blockquote className="quoteCard">
             <span className="quoteMark">“</span>
@@ -178,7 +216,7 @@ export default function Home() {
           </blockquote>
         </section>
 
-        <section className="section buildLog">
+        <section className="section buildLog" data-reveal>
           <div className="sectionTitle"><span>05</span><h2>Build Log</h2></div>
           <div className="logGrid">
             <article><span>ONCHAIN</span><h3>Backd on devnet</h3><p>Weighted positions, wallet flows and live pool reads are working against real Solana state.</p></article>
@@ -187,7 +225,7 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="footer">
+        <footer className="footer" data-reveal>
           <div className="footerMark">A</div>
           <p className="footerLabel">Scrolled this far?</p>
           <h2>Let&apos;s build something<br />people remember.</h2>
