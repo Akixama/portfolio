@@ -11,7 +11,8 @@ const projects = [
     status: "Devnet",
     tags: ["Rust", "Anchor", "Next.js"],
     href: "https://github.com/Akixama/backd",
-    art: "backd",
+    image: "/projects/backd.png",
+    imageClass: "backdShot",
   },
   {
     name: "TipOnSol",
@@ -21,7 +22,8 @@ const projects = [
     status: "Live",
     tags: ["Solana", "Anchor", "JavaScript"],
     href: "https://tiponsol.com",
-    art: "tip",
+    image: "/projects/tiponsol.png",
+    imageClass: "tipShot",
   },
   {
     name: "Sift",
@@ -31,17 +33,19 @@ const projects = [
     status: "Live",
     tags: ["React", "APIs", "Data UX"],
     href: "https://sifteth.netlify.app/",
-    art: "sift",
+    image: "/projects/sift.png",
+    imageClass: "siftShot",
   },
   {
-    name: "Tether",
-    line: "A conversational layer for DataHub.",
+    name: "Rugout",
+    line: "Know what is under the rug before you trade.",
     detail:
-      "Connects AI workflows to complex metadata through MCP so teams can ask questions and get useful answers.",
-    status: "Prototype",
-    tags: ["TypeScript", "MCP", "DataHub"],
-    href: "https://tether-local.allianjola.chatgpt.site",
-    art: "tether",
+      "Checks mint authority, freeze authority, holder concentration and wallet behaviour from one Solana mint address.",
+    status: "Live",
+    tags: ["React", "Vite", "Solana"],
+    href: "https://rugout.netlify.app/",
+    image: "/projects/rugout.png",
+    imageClass: "rugoutShot",
   },
 ];
 
@@ -128,12 +132,14 @@ export default function Home() {
           <div className="projectList">
             {projects.map((project) => (
               <a className="projectCard" href={project.href} target="_blank" rel="noreferrer" key={project.name}>
-                <div className={`projectArt ${project.art}`}>
+                <div className="projectArt">
+                  <img
+                    className={`projectScreenshot ${project.imageClass}`}
+                    src={project.image}
+                    alt={`${project.name} product interface`}
+                  />
+                  <span className="projectImageShade" aria-hidden="true" />
                   <span className="projectStatus"><i />{project.status}</span>
-                  {project.art === "backd" && <div className="backdArt"><span /><b>BACKD</b><small>WEIGHTED ACQUISITION</small></div>}
-                  {project.art === "tip" && <div className="tipArt"><span>◎</span><b>+0.05 SOL</b><small>Tip received</small></div>}
-                  {project.art === "sift" && <div className="siftArt"><small>CONTRACT SCORE</small><b>82</b><span>LOW RISK</span></div>}
-                  {project.art === "tether" && <div className="tetherArt"><span /><span /><span /><b>TETHER</b></div>}
                 </div>
                 <div className="projectBody">
                   <div className="projectHead">

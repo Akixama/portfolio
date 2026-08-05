@@ -106,27 +106,16 @@ button { font: inherit; }
 .projectList { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .projectCard { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
 .projectCard:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18); background: #12151a; }
-.projectArt { height: 205px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+.projectArt { height: 205px; position: relative; overflow: hidden; background:#080a0c; border-bottom: 1px solid var(--line); }
+.projectScreenshot { width:100%; height:100%; display:block; object-fit:cover; transform:scale(1.2); transition:transform .45s ease,filter .45s ease; filter:saturate(.9) contrast(1.04); }
+.backdShot { object-position:center 66%; }
+.tipShot { object-position:center 63%; }
+.siftShot { object-position:center 62%; }
+.rugoutShot { object-position:center 64%; }
+.projectImageShade { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(6,8,10,.03),rgba(6,8,10,.1)); pointer-events:none; }
+.projectCard:hover .projectScreenshot { transform:scale(1.24); filter:saturate(1) contrast(1.03); }
 .projectStatus { position: absolute; top: 12px; right: 12px; padding: 6px 8px; border-radius: 6px; color: #cbd0d6; background: rgba(8,9,11,.65); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(8px); font: 600 8px var(--font-geist-mono), monospace; z-index: 2; }
 .projectStatus i { display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: var(--green); }
-.backd { background: radial-gradient(circle at center, #20252b, #0c0e11 70%); }
-.backd:before, .backd:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.1); border-radius:50%; }
-.backd:before { width:160px; height:160px; }.backd:after { width:240px; height:82px; transform:rotate(-18deg); }
-.backdArt { text-align:center; z-index:1; }
-.backdArt > span { display:block; width:8px; height:8px; margin:0 auto 13px; background:var(--green); border-radius:50%; box-shadow:0 0 18px var(--green); }
-.backdArt b { display:block; font-size:25px; letter-spacing:-.04em; }
-.backdArt small { display:block; margin-top:6px; color:var(--faint); font:600 7px var(--font-geist-mono),monospace; letter-spacing:.18em; }
-.tip { background: linear-gradient(145deg, #182b1f, #0c130f); }
-.tip:after { content:""; position:absolute; width:180px; height:180px; border-radius:50%; background:rgba(83,227,126,.12); filter:blur(3px); }
-.tipArt { width:190px; padding:17px; display:grid; grid-template-columns:30px 1fr; align-items:center; position:relative; z-index:1; background:rgba(13,18,15,.86); border:1px solid rgba(142,240,168,.24); border-radius:13px; box-shadow:0 18px 50px rgba(0,0,0,.35); transform:rotate(-2deg); }
-.tipArt > span { grid-row:span 2; font-size:25px; color:var(--green); }
-.tipArt b { font:650 15px var(--font-geist-mono),monospace; }.tipArt small { color:var(--faint); font-size:8px; margin-top:3px; }
-.sift { background-color:#12151a; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:24px 24px; }
-.siftArt { width:150px; padding:16px; background:#0d0f12; border:1px solid rgba(255,255,255,.12); border-radius:10px; box-shadow:0 18px 45px rgba(0,0,0,.4); }
-.siftArt small { display:block; color:var(--faint); font:600 7px var(--font-geist-mono),monospace; letter-spacing:.12em; }.siftArt b { display:block; margin:6px 0; font-size:48px; line-height:1; letter-spacing:-.07em; }.siftArt span { display:inline-block; padding:4px 6px; color:#07100a; background:var(--green); border-radius:4px; font:700 7px var(--font-geist-mono),monospace; }
-.tether { background:radial-gradient(circle at 50% 60%,#342e66,#11101a 68%); }
-.tetherArt { width:180px; height:82px; display:grid; place-items:center; position:relative; border:1px solid rgba(255,255,255,.15); border-radius:12px; }
-.tetherArt span { position:absolute; width:42px; height:42px; border:1px solid rgba(180,166,255,.7); border-radius:50%; }.tetherArt span:nth-child(1){left:-22px}.tetherArt span:nth-child(2){right:-22px}.tetherArt span:nth-child(3){bottom:-23px}.tetherArt b { font-size:17px; letter-spacing:.2em; }
 .projectBody { padding: 17px; }
 .projectHead { display:flex; justify-content:space-between; gap:15px; }
 .projectHead h3 { margin:0; font-size:17px; letter-spacing:-.03em; }.projectHead p { margin:5px 0 0; color:#a9adb3; font-size:10px; }
