@@ -65,10 +65,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 borderRadius: "var(--r-l)",
                 overflow: "hidden",
                 border: "1px solid var(--line)",
-                height: 170,
+                // An aspect, not a height: stacked under the title on a narrow screen the box
+                // goes full width, and a fixed height would crop a screenshot in half.
+                aspectRatio: "420 / 170",
               }}
             >
-              <ProjectArt p={p} height={170} priority sizes="440px" />
+              <ProjectArt
+                p={p}
+                height={170}
+                priority
+                fill
+                sizes="(max-width: 1040px) 100vw, 440px"
+              />
             </div>
             <BigNumbers
               items={[

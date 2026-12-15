@@ -15,14 +15,17 @@ export function ProjectArt({
   height = 156,
   priority = false,
   sizes = "(max-width: 760px) 100vw, 420px",
+  fill = false,
 }: {
   p: Project;
   height?: number;
   priority?: boolean;
   sizes?: string;
+  /** Fill whatever box it is given, instead of standing at a fixed height. */
+  fill?: boolean;
 }) {
   return (
-    <span className="art" style={{ height }}>
+    <span className="art" style={{ height: fill ? "100%" : height }}>
       {!p.art && (
         <span className="art-mark">
           <ProjectMark slug={p.slug} label={p.name} h={height} />
