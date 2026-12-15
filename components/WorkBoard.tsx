@@ -66,7 +66,13 @@ export function WorkBoard({
     return out;
   }, [projects, q, status, kind, sort, pushedAt]);
 
-  const tabs: (Status | "all")[] = ["all", "live", "beta", "building"];
+  // Only offer a status something is actually in. A tab reading "Building 0" is a dead end.
+  const tabs: (Status | "all")[] = [
+    "all",
+    ...(["live", "beta", "building"] as Status[]).filter((s) =>
+      projects.some((p) => p.status === s)
+    ),
+  ];
 
   return (
     <>
@@ -88,7 +94,6 @@ export function WorkBoard({
           <option value="product">Products</option>
           <option value="client">Client work</option>
           <option value="research">Research</option>
-          <option value="toy">For fun</option>
         </select>
         <select
           className="input"

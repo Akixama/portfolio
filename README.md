@@ -2,7 +2,7 @@
 
 The site at [aki-portfolio-one.vercel.app](https://aki-portfolio-one.vercel.app).
 
-Ten products, most of them live. Near-black ground, bone type, and no accent colour of its own:
+Nine products, most of them live. Near-black ground, bone type, and no accent colour of its own:
 the only colour on the page comes from each project's own artwork.
 
 ## The hero is the work

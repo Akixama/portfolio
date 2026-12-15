@@ -39,7 +39,7 @@ const STORY = [
   {
     when: "Nov 2026",
     t: "A chain, and a trading desk",
-    b: "Salvo, built from the Gatling paper, down to a block every 10 ms with sealed transactions. Oryn on Elysium. A fighting game, because the timeline deserved one.",
+    b: "Salvo, built from the Gatling paper, down to a block every 10 ms with sealed transactions. Oryn on Elysium, a trading bot and a live token board that people actually ran against.",
   },
   {
     when: "Dec 2026",
@@ -58,8 +58,8 @@ const FAQ = [
     a: "Yes, and you can check. Most projects here link to their own public repo, with the commit history. The two client projects, Becoming and Shelter Rock, have private repos because they belong to clients, and their cards say so rather than quietly linking somewhere else.",
   },
   {
-    q: "Why only ten things?",
-    a: "Because a long list is not the same as a strong one. The practice repos, the prototypes that never left a demo ledger, and the ideas another project replaced are all off this site. What is left is what someone can open or read the code of, and judge.",
+    q: "Why only nine things?",
+    a: "Because a long list is not the same as a strong one. The practice repos, the prototypes that never left a demo ledger, the weekend jokes and the ideas another project replaced are all off this site. What is left is what someone can open or read the code of, and judge.",
   },
   {
     q: "Which ones can you not break?",
@@ -86,7 +86,7 @@ export default async function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Six months, ten products."
+        title="Six months, nine products."
         sub="I started this year reading the Rust book. I am ending it with a chain that does a block every 10 ms, a proof checker standing between a quote and a wallet, and a product taking card payments from real customers."
         aside={
           <BigNumbers
@@ -129,8 +129,8 @@ export default async function AboutPage() {
                 one I would most like to be asked about.
               </p>
               <p>
-                Outside that, I will happily spend a weekend making a 16-bit fighting game out of
-                nine people&apos;s profile pictures, and I think that is part of the same instinct.
+                I also think the interface is the part most onchain work gets wrong, which is why
+                even the proof checker has a page you can read rather than a JSON blob.
               </p>
             </div>
           </div>
@@ -170,15 +170,15 @@ export default async function AboutPage() {
             <div className="tick">
               <Indicator status="beta" />
               <span>
-                Beta means beta. Noxxmint and Oryn are open, and each one says on its own page which
-                part is still being hardened.
+                Beta means beta. Noxxmint, Oryn and Leanpad are open, and each one says on its own
+                page which part is still being hardened.
               </span>
             </div>
             <div className="tick">
-              <Indicator status="building" />
+              <Indicator status="beta" />
               <span>
-                Leanpad is not finished, and its page says that before it says anything else. A
-                proof covers what it states and nothing more.
+                A proof covers what it states and nothing more. Leanpad checks a mint and a quote
+                against stated rules; it does not certify that a token is safe, and its page says so.
               </span>
             </div>
             <div className="tick">
@@ -191,7 +191,7 @@ export default async function AboutPage() {
             <div className="tick">
               <Dash />
               <span>
-                This is ten projects, not everything I have written. The rest is on GitHub if you
+                This is nine projects, not everything I have written. The rest is on GitHub if you
                 want to go looking.
               </span>
             </div>

@@ -27,7 +27,7 @@ export default async function WorkPage() {
       <PageHero
         eyebrow={`${PROJECTS.length} projects`}
         title="Everything, in one place."
-        sub="Products, client work, research and a fighting game. Ten things, not everything: the practice repos and the ideas another project replaced are not on here."
+        sub="Products, client work and research. Nine things, not everything: the practice repos, the weekend jokes and the ideas another project replaced are not on here."
         aside={
           <BigNumbers
             items={[

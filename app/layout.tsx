@@ -19,11 +19,11 @@ export const metadata: Metadata = {
     template: "%s · Aki",
   },
   description:
-    "Alli Anjolaoluwa (Aki) builds products end to end: web apps people pay for, and onchain tools on Solana and Elysium. Ten products, most of them live, all of them open to look at.",
+    "Alli Anjolaoluwa (Aki) builds products end to end: web apps people pay for, and onchain tools on Solana and Elysium. Nine products, most of them live, all of them open to look at.",
   openGraph: {
     title: "Aki, full stack and onchain",
     description:
-      "Web apps people pay for, and onchain tools on Solana and Elysium. Ten products, most of them live.",
+      "Web apps people pay for, and onchain tools on Solana and Elysium. Nine products, most of them live.",
     type: "website",
   },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },

@@ -30,7 +30,7 @@ export type Project = {
   chain?: string;
   /** The honest caveat, stated on the project's own page. */
   caveat?: string;
-  kind: "product" | "client" | "research" | "toy";
+  kind: "product" | "client" | "research";
   /**
    * The project's own picture, taken from the product itself: its banner, its share image or
    * its mark. `cover` fills the frame; `logo` sits contained and centred. Projects with no
@@ -210,33 +210,16 @@ export const PROJECTS: Project[] = [
       "Read the proof evidence behind a pass or a refusal",
       "Sign only the transactions that cleared",
     ],
-    status: "building",
-    url: null,
+    status: "beta",
+    url: "https://leanpad.live",
     repo: "leanpad",
     shipped: "2026-12",
     stack: ["Lean 4", "Rust", "sBPF", "TypeScript"],
     chain: "Solana",
-    caveat: "Still being built. A proof covers what it states and nothing more.",
+    caveat:
+      "Open on mainnet and still being hardened. A proof covers what it states and nothing more.",
     kind: "research",
-    featured: false,
-  },
-  {
-    slug: "ng-ct",
-    name: "NG-CT",
-    line: "A 16-bit fighting game starring nine people from the timeline.",
-    detail:
-      "Nine people from Nigerian crypto Twitter as fighters: their real profile pictures as heads, their moves pulled from their own posts, and a transformation for every super. It runs in a browser, it is fast, and it is a joke that took real work.",
-    does: [
-      "Pick a fighter and play in the browser",
-      "Land a super and watch the transformation",
-      "Recognise the moves if you were there",
-    ],
-    status: "live",
-    url: "https://ng-ct.vercel.app",
-    repo: "ng-ct",
-    shipped: "2026-11",
-    stack: ["Canvas", "JavaScript", "Sprites"],
-    kind: "toy",
+    art: { src: "/projects/leanpad.png", fit: "cover" },
     featured: false,
   },
   {
