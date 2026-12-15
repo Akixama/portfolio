@@ -1,41 +1,50 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Header, Footer } from "@/components/Chrome";
+import { Reveal } from "@/components/Reveal";
+import { getSnapshot } from "@/lib/github";
+import { buildView, WORK_COUNT } from "@/lib/view";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: "Aki | Software Engineer",
+  metadataBase: new URL("https://akixama.vercel.app"),
+  title: {
+    default: "Aki — full stack and onchain",
+    template: "%s · Aki",
+  },
   description:
-    "The portfolio of Aki, a product engineer building across web, Solana and AI.",
-  other: {
-    "codex-preview": "development",
+    "Alli Anjolaoluwa (Aki) builds products end to end: web apps people pay for, and onchain tools on Solana and Elysium. Seventeen things shipped, each one open to look at.",
+  openGraph: {
+    title: "Aki — full stack and onchain",
+    description:
+      "Web apps people pay for, and onchain tools on Solana and Elysium. Seventeen things shipped.",
+    type: "website",
   },
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-  },
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const view = buildView(await getSnapshot());
+
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    // The font variables go on <html>, because globals.css builds --font and --mono
+    // from them in :root, which is the html element.
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
+        <div className="grain" aria-hidden="true" />
+        <Header
+          workCount={WORK_COUNT}
+          shipLabel={view.shipLabel}
+          shipMoving={view.shipMoving}
+        />
+        <main>{children}</main>
+        <Footer asOf={view.snapshot.asOf} live={view.snapshot.live} />
+        <Reveal />
       </body>
     </html>
   );

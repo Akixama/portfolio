@@ -1,108 +1,99 @@
-"use client";
-
-import { FormEvent, useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { getSnapshot } from "@/lib/github";
+import { buildView } from "@/lib/view";
+import { PROJECTS } from "@/lib/projects";
+import { PageHero, Panel } from "@/components/PageHero";
+import { ContactForm } from "@/components/ContactForm";
+import { Indicator } from "@/components/Indicators";
+import { ago } from "@/lib/format";
 
-export default function ContactPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+export const revalidate = 1800;
 
-  async function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("sending");
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Tell me what you are building and by when. It goes straight to my inbox, and I usually reply within a day.",
+};
 
-    const formData = new FormData();
-    formData.append("name", name);
-    formData.append("email", email);
-    formData.append("message", message);
-    formData.append("_subject", `Portfolio enquiry from ${name}`);
-    formData.append("_template", "table");
-    formData.append("_url", "https://akixama-portfolio.allianjola.chatgpt.site/contact");
+export default async function ContactPage() {
+  const snapshot = await getSnapshot();
+  const { strands } = buildView(snapshot);
 
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/allianjola@gmail.com", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
-      });
-
-      if (!response.ok) throw new Error("Unable to send message");
-
-      setStatus("sent");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } catch {
-      setStatus("error");
-    }
-  }
+  const live = PROJECTS.filter((p) => p.status === "live").length;
 
   return (
-    <main className="contactPage">
-      <div className="contactNoise" aria-hidden="true" />
-      <nav className="contactNav">
-        <Link className="brand" href="/">aki</Link>
-        <Link className="backLink" href="/">← Back home</Link>
-      </nav>
+    <>
+      <PageHero
+        strands={strands}
+        pushes={snapshot.pushes}
+        eyebrow="Open to work"
+        title="Tell me what you're building."
+        sub="Product work end to end, client builds, or a hard question about one of the projects. Say what it is and when you need it, and I will tell you straight away whether I am the right person."
+      >
+        <a href="mailto:allianjola@gmail.com" className="btn btn-lg">
+          allianjola@gmail.com
+        </a>
+        <a href="https://github.com/Akixama" target="_blank" rel="noopener" className="btn btn-ghost btn-lg">
+          GitHub ↗
+        </a>
+      </PageHero>
 
-      <section className="contactShell">
-        <header className="contactHeader">
-          <p>CONTACT</p>
-          <h1>Let&apos;s Connect</h1>
-          <h2>Let&apos;s talk about your next project</h2>
-        </header>
-
-        <form className="contactForm" onSubmit={sendMessage}>
-          <label>
-            <span>NAME</span>
-            <input
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="What should I call you?"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </label>
-
-          <label>
-            <span>EMAIL</span>
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="How can I contact you?"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </label>
-
-          <label className="messageField">
-            <span>MESSAGE</span>
-            <textarea
-              required
-              placeholder="Tell me about your project..."
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-            />
-          </label>
-
-          <div className="formFooter">
-            <button type="submit" disabled={status === "sending" || status === "sent"}>
-              {status === "sending" ? "Sending..." : status === "sent" ? "Message Sent" : "Send Message"}
-              <b>{status === "sent" ? "✓" : "→"}</b>
-            </button>
-            <p className={`formStatus ${status}`} aria-live="polite">
-              {status === "sent" && "Thank you. Your message is on its way."}
-              {status === "error" && "The message could not be sent. Please try again."}
-              {status === "idle" && "Your message will be delivered directly to my inbox."}
-              {status === "sending" && "Sending your message securely."}
-            </p>
+      <div className="wrap page-body">
+        <Panel title="Send a message">
+          <div style={{ marginTop: 26 }}>
+            <ContactForm />
           </div>
-        </form>
-      </section>
-    </main>
+        </Panel>
+
+        <Panel title="Before you write">
+          <div className="open-grid" style={{ marginTop: 26 }}>
+            <div className="ticks">
+              <div className="tick">
+                <Indicator status="live" />
+                <span>
+                  I reply to everything, usually inside a day. If it has been three days, the mail
+                  went missing — send it again.
+                </span>
+              </div>
+              <div className="tick">
+                <Indicator status="live" />
+                <span>
+                  {live} of the things on this site are live right now. Open one before you write
+                  and tell me what you would change — that is the most useful first message.
+                </span>
+              </div>
+              <div className="tick">
+                <Indicator status="prototype" />
+                <span>
+                  I will say no if I am not the right person for it, rather than take it and go
+                  quiet.
+                </span>
+              </div>
+            </div>
+            <div>
+              <p>
+                The quickest way to judge whether we would work well is to read some code. Nearly
+                all of it is public, including the parts that are unfinished and the parts that are
+                not very good.
+              </p>
+              <p>
+                {snapshot.lastPush
+                  ? `The last push was ${ago(snapshot.lastPush)}, so you are not looking at an archive.`
+                  : "The ship log has the push history behind all of it."}
+              </p>
+              <div style={{ display: "flex", gap: 12, marginTop: 20, flexWrap: "wrap" }}>
+                <Link href="/work" className="btn">
+                  See the work
+                </Link>
+                <Link href="/log" className="btn btn-ghost">
+                  Ship log →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Panel>
+      </div>
+    </>
   );
 }
