@@ -66,7 +66,7 @@ export function WorkBoard({
     return out;
   }, [projects, q, status, kind, sort, pushedAt]);
 
-  const tabs: (Status | "all")[] = ["all", "live", "beta", "building", "prototype", "research", "archived"];
+  const tabs: (Status | "all")[] = ["all", "live", "beta", "building"];
 
   return (
     <>

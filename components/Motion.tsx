@@ -21,7 +21,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
 /**
  * One toast, once per visit, naming the most recent real push and when it happened. It is a
- * fact with its own timestamp on it — not an invented event, and it does not repeat.
+ * fact with its own timestamp on it, not an invented event, and it does not repeat.
  */
 export function ShipToast({ pushes }: { pushes: Push[] }) {
   const [show, setShow] = useState(false);

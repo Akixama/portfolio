@@ -1,50 +1,48 @@
-# Aki — portfolio
+# Portfolio
 
-The portfolio of Alli Anjolaoluwa (Aki): web apps, client products and onchain tools, with a
-live ship log read from GitHub.
+The site at [aki-portfolio-one.vercel.app](https://aki-portfolio-one.vercel.app).
 
-## What is here
+Ten products, most of them live. Near-black ground, bone type, and no accent colour of its own:
+the only colour on the page comes from each project's own artwork.
 
-- **Home** — the ship-line hero, three live numbers, the recent push strip, six selected
-  projects, how I work and the stack.
-- **/work** — every project, filterable by status, kind and stack.
-- **/work/[slug]** — a page per project: what it is, the facts, the catch, recent pushes.
-- **/log** — the push history read from GitHub, by month, plus the order everything shipped in.
-- **/about** — the year in order, what I will and will not claim, and an FAQ.
-- **/contact** — a form that posts to my inbox.
+## The hero is the work
 
-## The ship line
+Five columns of real product artwork drift past behind the headline, two going up and three
+going down, each at its own speed so they never line up twice. Each column holds its tiles twice
+over, so the loop closes without a seam. An elliptical scrim sits over it, dense behind the words
+and thin at the corners, which is what keeps the headline clean while the work stays plainly
+visible. No canvas, no generated graphics.
 
-`components/ShipLine.tsx` draws the hero object: one strand per project, fanning in from the
-left and meeting at a single point, which runs out to the right as one line. The strands fire
-on real pushes read from the GitHub event feed, oldest first, and strands with more pushes
-behind them sit brighter. `components/ProjectMark.tsx` is the same shape, seeded from each
-project's slug, so every card has its own picture and no two are alike.
+A project with no artwork of its own gets a typographic mark instead: its name set very large in
+bone at low opacity, cropped by the frame, over a field of hairlines. How many lines and where
+the name sits are seeded from the slug, so each one differs and each one is stable. A logo that
+carries a pale background of its own, like the church's, sits on a small plate so the light reads
+as a card rather than a hole in the page.
 
-## Where the numbers come from
+## Live numbers
 
-`lib/github.ts` reads the repo list and the public event feed on the server, cached for half an
-hour. If GitHub does not answer, the site falls back to a dated snapshot and the footer says
-"as of" rather than claiming to be live. Set `GITHUB_TOKEN` in the environment to raise the rate
-limit; it works without one.
+Repo count, commits in the last 90 days, last push time and the per-project push counts are read
+from the GitHub REST API on the server and revalidated every 30 minutes (`revalidate = 1800`).
+Two sources are combined: the repo list, which knows when every public repo was last pushed to,
+and the public event feed, which sharpens that with commit counts. The feed only keeps about 300
+events, so the repo list is what stops quiet projects showing a blank.
 
-Project facts live in `lib/projects.ts`. That is the only place to edit when something ships,
-changes status or goes live.
+If GitHub does not answer, the site falls back to a dated snapshot and the footer says so rather
+than presenting stale figures as live.
 
-## Run locally
+`GITHUB_TOKEN` is optional. It only raises the rate limit; everything works without one.
 
-```bash
+## Running it
+
+```
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+## Notes
 
-## Build
-
-```bash
-npm run build
-npm start
-```
-
-Deployed on Vercel with the standard Next.js settings.
+- Next.js App Router with Turbopack, React 19, TypeScript, Tailwind v4.
+- Not a static export. Server-side reads are what make the numbers real on Vercel.
+- The contact form posts to FormSubmit. No database.
+- `prefers-reduced-motion` is respected throughout.
+- Pushes to `main` deploy automatically.

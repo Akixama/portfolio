@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default async function WorkPage() {
   const snapshot = await getSnapshot();
-  const { strands, pushedAt, pushCounts } = buildView(snapshot);
+  const { pushedAt, pushCounts } = buildView(snapshot);
 
   const live = PROJECTS.filter((p) => p.status === "live").length;
   const openable = PROJECTS.filter((p) => p.url).length;
@@ -25,11 +25,9 @@ export default async function WorkPage() {
   return (
     <>
       <PageHero
-        strands={strands}
-        pushes={snapshot.pushes}
         eyebrow={`${PROJECTS.length} projects`}
         title="Everything, in one place."
-        sub="Products, client work, research and a fighting game. Filter it however you like — the statuses are honest, including the ones that say prototype."
+        sub="Products, client work, research and a fighting game. Ten things, not everything: the practice repos and the ideas another project replaced are not on here."
         aside={
           <BigNumbers
             items={[

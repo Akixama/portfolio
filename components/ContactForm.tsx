@@ -23,7 +23,7 @@ export function ContactForm() {
     body.append("email", email);
     body.append("about", about);
     body.append("message", message);
-    body.append("_subject", `Portfolio enquiry from ${name} — ${about}`);
+    body.append("_subject", `Portfolio enquiry from ${name}: ${about}`);
     body.append("_template", "table");
 
     try {
@@ -105,7 +105,7 @@ export function ContactForm() {
         <p className={`cform-status ${status}`} aria-live="polite">
           {status === "idle" && (
             <>
-              <Indicator status="prototype" /> It goes straight to my inbox. Nothing is stored
+              <Indicator status="live" /> It goes straight to my inbox. Nothing is stored
               anywhere else.
             </>
           )}
@@ -121,7 +121,7 @@ export function ContactForm() {
           )}
           {status === "error" && (
             <>
-              <Indicator status="archived" /> That did not send. Email{" "}
+              <Indicator status="beta" /> That did not send. Email{" "}
               <a href="mailto:allianjola@gmail.com" className="accent">
                 allianjola@gmail.com
               </a>{" "}

@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
-import { ShipLine, type Strand } from "./ShipLine";
-import type { Push } from "@/lib/github";
 
 /**
- * The top of every inner page: the same ship line as the home hero, quieter and met on the
- * right, with a big short-sentence title on the calm left. `aside` sits beside the title on
- * wide screens, and holds the page's main input or numbers.
+ * The top of every inner page. No graphic behind it: a mono eyebrow, a big short-sentence
+ * title, one line under it, and the page's own numbers or action beside it on wide screens.
+ * The quiet is deliberate, so the work on the page below is the thing you look at.
  */
 export function PageHero({
   eyebrow,
@@ -13,20 +11,15 @@ export function PageHero({
   sub,
   children,
   aside,
-  strands,
-  pushes,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
   sub?: ReactNode;
   children?: ReactNode;
   aside?: ReactNode;
-  strands: Strand[];
-  pushes: Push[];
 }) {
   return (
     <section className="page-hero">
-      <ShipLine variant="header" strands={strands} pushes={pushes} />
       <div className="wrap page-hero-in">
         <div className="page-hero-main">
           {eyebrow && <div className="page-hero-eyebrow">{eyebrow}</div>}
@@ -40,7 +33,7 @@ export function PageHero({
   );
 }
 
-/** Big numbers in a row on hairlines, no boxes. The same treatment as the home hero. */
+/** Big numbers in a row on hairlines, no boxes. */
 export function BigNumbers({
   items,
   align = "left",

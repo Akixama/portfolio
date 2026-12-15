@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
 
   const snapshot = await getSnapshot();
-  const { strands, pushedAt, pushCounts } = buildView(snapshot);
+  const { pushedAt, pushCounts } = buildView(snapshot);
 
   const pushes = p.repo
     ? snapshot.pushes.filter((x) => x.repo.toLowerCase() === p.repo!.toLowerCase())
@@ -48,8 +48,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <PageHero
-        strands={strands}
-        pushes={snapshot.pushes}
         eyebrow={
           <>
             <StatusPill status={p.status} />
@@ -67,16 +65,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 borderRadius: "var(--r-l)",
                 overflow: "hidden",
                 border: "1px solid var(--line)",
-                height: 150,
+                height: 170,
               }}
             >
-              <ProjectArt p={p} height={150} priority />
+              <ProjectArt p={p} height={170} priority sizes="440px" />
             </div>
             <BigNumbers
               items={[
                 { v: monthLabel(p.shipped), label: "shipped" },
                 {
-                  v: pushedAt[p.slug] ? ago(pushedAt[p.slug]) : p.repo ? "—" : "private",
+                  v: pushedAt[p.slug] ? ago(pushedAt[p.slug]) : p.repo ? "not yet" : "private",
                   label: "last push",
                 },
                 { v: p.stack.length, label: "in the stack" },
@@ -133,12 +131,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div>Status</div>
             <div>
               {STATUS_LABEL[p.status]}
-              {p.status === "live" && " — open to anyone right now"}
-              {p.status === "beta" && " — open, still being hardened"}
-              {p.status === "building" && " — not finished"}
-              {p.status === "prototype" && " — proves the idea, not a product"}
-              {p.status === "research" && " — a toolchain, not a product"}
-              {p.status === "archived" && " — no longer maintained"}
+              {p.status === "live" && ", open to anyone right now"}
+              {p.status === "beta" && ", open but still being hardened"}
+              {p.status === "building" && ", not finished yet"}
             </div>
             <div>Shipped</div>
             <div>{monthLabel(p.shipped)}</div>
@@ -170,7 +165,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   github.com/Akixama/{p.repo}
                 </a>
               ) : (
-                "Private — this one belongs to a client."
+                "Private. This one belongs to a client."
               )}
             </div>
             <div>Live at</div>
@@ -209,7 +204,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {pushes.map((x, i) => (
                   <div className="log-row" key={`${x.sha}-${i}`}>
                     <div className="mono muted" style={{ fontSize: 13 }}>
-                      {x.sha || "—"}
+                      {x.sha || "no sha"}
                     </div>
                     <div className="text-2" style={{ fontSize: 14, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>
                       {x.message || <span className="muted">no message</span>}

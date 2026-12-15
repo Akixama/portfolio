@@ -1,13 +1,13 @@
 /**
- * Every project on the site, in one place. The board, the detail pages, the ship line
- * and the home page all read from here, so a project is described once.
+ * Every project on the site, in one place. The board, the detail pages, the hero wall and the
+ * home page all read from here, so a project is described once.
  *
- * `shipped` is the month the thing first went out. `repo` is the GitHub name where the
- * code is public; private client work has no repo and says so. `strand` is the project's
- * line in the ship-line hero, ordered oldest first so the hero reads left to right.
+ * Ten things, not everything. The practice repos, the prototypes that never left a demo ledger
+ * and the ideas another project replaced are not on here. What is left is what someone can
+ * open, or read the code of, and judge.
  */
 
-export type Status = "live" | "beta" | "building" | "prototype" | "research" | "archived";
+export type Status = "live" | "beta" | "building";
 
 export type Project = {
   slug: string;
@@ -28,16 +28,21 @@ export type Project = {
   stack: string[];
   /** Chain or platform, when it matters. */
   chain?: string;
-  /** Shown on the detail page as the honest caveat. */
+  /** The honest caveat, stated on the project's own page. */
   caveat?: string;
+  kind: "product" | "client" | "research" | "toy";
   /**
    * The project's own picture, taken from the product itself: its banner, its share image or
-   * its mark. `cover` fills the card edge to edge; `logo` sits centred on the generated ship
-   * mark. Projects with no art of their own show the mark alone, which is still their own
-   * shape — seeded from the slug — rather than a blank square.
+   * its mark. `cover` fills the frame; `logo` sits contained and centred. Projects with no
+   * art of their own fall back to a mark generated from the slug.
    */
-  art?: { src: string; fit: "cover" | "logo"; position?: string };
-  kind: "product" | "client" | "research" | "toy";
+  art?: {
+    src: string;
+    fit: "cover" | "logo";
+    position?: string;
+    /** The artwork has a light background of its own, so give it a plate to sit on. */
+    plate?: boolean;
+  };
   featured: boolean;
 };
 
@@ -59,8 +64,8 @@ export const PROJECTS: Project[] = [
     shipped: "2026-12",
     stack: ["Next.js", "Supabase", "Paystack", "TypeScript"],
     caveat: "Client work, so the code is private. The product is open to anyone.",
-    art: { src: "/projects/becoming.png", fit: "cover", position: "center 34%" },
     kind: "client",
+    art: { src: "/projects/becoming.png", fit: "cover", position: "center 34%" },
     featured: true,
   },
   {
@@ -79,11 +84,10 @@ export const PROJECTS: Project[] = [
     repo: null,
     shipped: "2026-10",
     stack: ["Next.js", "Cloudflare", "Drizzle", "BulkSMS", "Gmail API"],
-    chain: undefined,
     caveat:
       "Every message needs its own unchecked-by-default permission, and a provider accepting a message is not proof it arrived. Failed sends wait for staff rather than retrying on their own.",
-    art: { src: "/projects/shelter-rock.png", fit: "logo" },
     kind: "client",
+    art: { src: "/projects/shelter-rock.png", fit: "logo", plate: true },
     featured: true,
   },
   {
@@ -104,8 +108,8 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Anchor", "Rust", "Solana"],
     chain: "Solana",
     caveat: "In beta. Private holdings are the part still being hardened.",
-    art: { src: "/projects/noxxmint.svg", fit: "logo" },
     kind: "product",
+    art: { src: "/projects/noxxmint.svg", fit: "logo" },
     featured: true,
   },
   {
@@ -125,31 +129,8 @@ export const PROJECTS: Project[] = [
     shipped: "2026-12",
     stack: ["TypeScript", "Next.js", "Solana RPC"],
     chain: "Solana",
+    kind: "product",
     art: { src: "/projects/onchain-wrapped.png", fit: "cover" },
-    kind: "product",
-    featured: true,
-  },
-  {
-    slug: "myrimdon",
-    name: "Myrimdon",
-    line: "Launch a token on Elysium across ten wallets in one transaction.",
-    detail:
-      "Pick one of eight launchpads on Elysium, and the token, the dev buy and up to nine other wallet buys go out together in a single transaction. Afterwards you sell from exactly the wallets you choose, or move everything back to the dev wallet. Every launch and sale is simulated against live mainnet before it runs.",
-    does: [
-      "Launch on any of eight Elysium launchpads",
-      "Buy from the dev wallet plus up to nine others, together",
-      "Browse every coin on Elysium and buy with up to ten wallets at once",
-    ],
-    status: "live",
-    url: "https://myrimdon.com",
-    repo: "myrmidon",
-    shipped: "2026-11",
-    stack: ["TypeScript", "Solidity", "EIP-7702", "Viem"],
-    chain: "Elysium",
-    caveat:
-      "Buys are capped per wallet, there is a 5% price floor on every buy and sale, and the kit takes 2% of HYPE spent on a launch. All of it is stated in the app before you sign.",
-    art: { src: "/projects/myrimdon.png", fit: "logo" },
-    kind: "product",
     featured: true,
   },
   {
@@ -171,8 +152,8 @@ export const PROJECTS: Project[] = [
     chain: "Solana-compatible",
     caveat:
       "The chain runs on a machine I turn on. If the site says Connecting, it is off, and the numbers will not move.",
-    art: { src: "/projects/salvo.svg", fit: "logo" },
     kind: "product",
+    art: { src: "/projects/salvo.svg", fit: "logo" },
     featured: true,
   },
   {
@@ -193,9 +174,9 @@ export const PROJECTS: Project[] = [
     stack: ["Solidity", "TypeScript", "Keeper"],
     chain: "Elysium",
     caveat: "Cover only pays on liquidation. A losing position you close yourself is not covered.",
-    art: { src: "/projects/airbag.png", fit: "cover" },
     kind: "product",
-    featured: false,
+    art: { src: "/projects/airbag.png", fit: "cover" },
+    featured: true,
   },
   {
     slug: "oryn",
@@ -223,7 +204,7 @@ export const PROJECTS: Project[] = [
     name: "Leanpad",
     line: "A trading desk where a proof checks the mint before your wallet signs.",
     detail:
-      "Lean 4 reads the mint and the quote and has to discharge the obligation before a transaction is offered to a wallet. Instead of a risk score, you get a proof or a refusal, with the evidence attached.",
+      "Lean 4 reads the mint and the quote and has to discharge the obligation before a transaction is offered to a wallet. Instead of a risk score, you get a proof or a refusal, with the evidence attached. The toolchain under it compiles Solana programs from Lean and runs them on a verified JIT.",
     does: [
       "See the mint and the quote checked by Lean 4 before signing",
       "Read the proof evidence behind a pass or a refusal",
@@ -233,29 +214,9 @@ export const PROJECTS: Project[] = [
     url: null,
     repo: "leanpad",
     shipped: "2026-12",
-    stack: ["Lean 4", "Rust", "TypeScript"],
+    stack: ["Lean 4", "Rust", "sBPF", "TypeScript"],
     chain: "Solana",
     caveat: "Still being built. A proof covers what it states and nothing more.",
-    kind: "research",
-    featured: false,
-  },
-  {
-    slug: "lean-svm",
-    name: "Lean SVM",
-    line: "A verified sBPF to x86-64 JIT, and a workbench for the proofs.",
-    detail:
-      "A Lean 4 toolchain for Solana programs: a compiler down to sBPF, a formally verified sBPF-to-x86-64 JIT that drops in for LiteSVM, and a workbench that compiles, runs, compares and lets you inspect the proof evidence.",
-    does: [
-      "Compile a Solana program from Lean 4 to sBPF",
-      "Run it on a verified JIT with no undefined behaviour",
-      "Compare runs and inspect the evidence in the workbench",
-    ],
-    status: "research",
-    url: null,
-    repo: "lean-lab",
-    shipped: "2026-12",
-    stack: ["Lean 4", "Rust", "sBPF"],
-    chain: "Solana",
     kind: "research",
     featured: false,
   },
@@ -279,27 +240,6 @@ export const PROJECTS: Project[] = [
     featured: false,
   },
   {
-    slug: "lockstep",
-    name: "Lockstep",
-    line: "A browser console for pump.fun migration trading, keys never leave.",
-    detail:
-      "Watches pump.fun launches, waits for a token to migrate to PumpSwap, and buys once it lands inside a market-cap window. Exits on a profit target, in timed slices, or forced after the window. Trading keypairs are generated or imported in the browser, encrypted locally, and never sent anywhere.",
-    does: [
-      "Buy a token the moment it migrates inside your window",
-      "Exit on target, in slices, or on a forced timer",
-      "Keep keys on your own device, encrypted",
-    ],
-    status: "prototype",
-    url: "https://lockstep-rust.vercel.app",
-    repo: "lockstep",
-    shipped: "2026-08",
-    stack: ["TypeScript", "Solana web3.js", "WebCrypto"],
-    chain: "Solana",
-    caveat: "Runs entirely client-side. That is the point, and it is also the limit.",
-    kind: "product",
-    featured: false,
-  },
-  {
     slug: "rugout",
     name: "Rugout",
     line: "Paste a mint. See what the wallets are hiding.",
@@ -316,110 +256,31 @@ export const PROJECTS: Project[] = [
     shipped: "2026-08",
     stack: ["JavaScript", "Solana RPC", "Data UX"],
     chain: "Solana",
+    kind: "product",
     art: { src: "/projects/rugout.svg", fit: "logo" },
-    kind: "product",
-    featured: false,
-  },
-  {
-    slug: "stock-steward",
-    name: "Stock Steward",
-    line: "Investing guardrails that keep a receipt for every decision.",
-    detail:
-      "Set limits you actually mean, and every decision made under them produces a receipt you can open and argue with. The automatic agent is paper-only on purpose: the point is to see whether the rules hold up before any money is involved.",
-    does: [
-      "Save limits and have them enforced, not suggested",
-      "Open the receipt behind any decision",
-      "Run the agent on paper and judge it",
-    ],
-    status: "prototype",
-    url: null,
-    repo: "stock-steward",
-    shipped: "2026-11",
-    stack: ["TypeScript", "Next.js"],
-    caveat: "Paper trading only. It never places a real order.",
-    kind: "product",
-    featured: false,
-  },
-  {
-    slug: "tagtip",
-    name: "TagTip",
-    line: "Send USDC from a reply on X.",
-    detail:
-      "A vertical slice that proves the hard parts of tipping from a post: parsing the command, capping fees, budget rules, pause and revoke, pending tips, and the whole claim state machine a recipient walks through. It runs on a demo ledger, before any real funds.",
-    does: [
-      "Tip from a reply and see the command parsed",
-      "Watch a recipient claim, or a tip expire",
-      "Pause or revoke, and see the budget hold",
-    ],
-    status: "prototype",
-    url: "https://tagtip.vercel.app",
-    repo: "tagtip",
-    shipped: "2026-10",
-    stack: ["JavaScript", "USDC", "State machines"],
-    caveat: "Demo ledger. No real money moves, and that is deliberate.",
-    kind: "product",
-    featured: false,
-  },
-  {
-    slug: "tiponsol",
-    name: "TipOnSol",
-    line: "A tip jar on Solana with a link you can share.",
-    detail:
-      "Anyone gets a shareable link, fans tip in SOL directly on chain, and the owner withdraws whenever they like. The first thing I shipped with Anchor, and the one that is still up.",
-    does: [
-      "Make a tip jar and share its link",
-      "Tip in SOL straight on chain",
-      "Withdraw at any time",
-    ],
-    status: "live",
-    url: "https://tiponsol.com",
-    repo: "TipJar",
-    shipped: "2026-07",
-    stack: ["Rust", "Anchor", "Solana web3.js", "Phantom"],
-    chain: "Solana",
-    kind: "product",
-    featured: false,
-  },
-  {
-    slug: "sift",
-    name: "Sift",
-    line: "Token intelligence without the noise.",
-    detail:
-      "Turns holder concentration, deployer history and suspicious activity into one fast, readable verdict. Rugout is where this idea went next.",
-    does: ["Read a token's concentration and history at a glance"],
-    status: "archived",
-    url: null,
-    repo: "sift",
-    shipped: "2026-07",
-    stack: ["JavaScript", "APIs"],
-    chain: "Solana",
-    kind: "product",
     featured: false,
   },
 ];
 
 export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
-/** Oldest first: the order the ship line draws its strands in. */
+/** Oldest first. */
 export const CHRONO = [...PROJECTS].sort((a, b) => a.shipped.localeCompare(b.shipped));
 
 export const FEATURED = PROJECTS.filter((p) => p.featured);
+
+/** The ones with real artwork, for the hero wall. */
+export const WITH_ART = PROJECTS.filter((p) => p.art);
 
 export const STATUS_LABEL: Record<Status, string> = {
   live: "Live",
   beta: "Beta",
   building: "Building",
-  prototype: "Prototype",
-  research: "Research",
-  archived: "Archived",
 };
 
-/** Only these move. The rest draw still, because nothing about them is changing right now. */
+/** Only states that are really changing move. */
 export const STATUS_MOVES: Record<Status, boolean> = {
   live: true,
   beta: true,
   building: true,
-  prototype: false,
-  research: false,
-  archived: false,
 };

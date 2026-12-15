@@ -8,7 +8,7 @@ import { bySlug } from "@/lib/projects";
 
 /**
  * The live strip: the most recent real pushes, newest first, each with when it happened.
- * These are not replayed as if they were new — every card carries its own timestamp, and the
+ * These are not replayed as if they were new. Every card carries its own timestamp, and the
  * relative times are recomputed on the client so "4h ago" does not go stale behind a cache.
  */
 export function ShipLog({ pushes, limit = 4 }: { pushes: Push[]; limit?: number }) {

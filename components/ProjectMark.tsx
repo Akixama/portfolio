@@ -1,10 +1,10 @@
 /**
- * Every project's picture is its own ship line: strands fanning in from the left, meeting at
- * one point, then running out as a single line. The number of strands, how wide they fan, where
- * they meet and how bright the line is are all derived from the project's slug, so each mark is
- * different, the same mark every time, and unmistakably from this site.
+ * The picture for a project with no artwork of its own.
  *
- * Rendered as SVG on the server. No blank circles anywhere.
+ * Its own name, set very large in bone at low opacity, cropped by the frame, over a field of
+ * hairlines. Everything about it (how many lines, where the name sits, how far it runs off the
+ * edge) comes from the slug, so each one is different and each one is the same every time.
+ * Typographic rather than decorative, which is the rest of the site too.
  */
 
 function seed(s: string): () => number {
@@ -23,75 +23,57 @@ function seed(s: string): () => number {
 
 export function ProjectMark({
   slug,
-  w = 400,
-  h = 148,
-  dim = false,
+  label,
+  w = 420,
+  h = 156,
 }: {
   slug: string;
+  label?: string;
   w?: number;
   h?: number;
-  dim?: boolean;
 }) {
   const rnd = seed(slug);
-  const strands = 8 + Math.floor(rnd() * 11);
-  const fx = w * (0.52 + rnd() * 0.2);
-  const fy = h * (0.52 + rnd() * 0.16);
-  const spread = h * (0.62 + rnd() * 0.46);
-  const lift = 0.14 + rnd() * 0.3;
-  const o = dim ? 0.45 : 1;
+  const lines = 9 + Math.floor(rnd() * 7);
+  const tilt = -0.34 + rnd() * 0.68;
+  const tx = w * (-0.06 + rnd() * 0.16);
+  const ty = h * (0.74 + rnd() * 0.1);
+  const gid = `m-${slug}`;
+  const text = (label ?? slug).toUpperCase();
 
   const paths: string[] = [];
-  for (let k = 0; k < strands; k++) {
-    const y0 = fy - spread / 2 + (spread * k) / Math.max(1, strands - 1);
-    const c1x = w * (0.1 + lift * 0.4);
-    const c2x = fx - w * 0.2;
-    paths.push(`M${-w * 0.04} ${y0.toFixed(1)} C${c1x.toFixed(1)} ${y0.toFixed(1)}, ${c2x.toFixed(1)} ${fy.toFixed(1)}, ${fx.toFixed(1)} ${fy.toFixed(1)}`);
+  for (let k = 0; k < lines; k++) {
+    const t = k / Math.max(1, lines - 1);
+    const y = h * (0.06 + 0.88 * t);
+    const dy = tilt * h * 0.2 * (t - 0.5);
+    paths.push(`M0 ${(y - dy).toFixed(1)}H${w}`);
   }
 
-  const gid = `g-${slug}`;
-  const lid = `l-${slug}`;
-
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <radialGradient id={gid} cx={`${(fx / w) * 100}%`} cy={`${(fy / h) * 100}%`} r="62%">
-          <stop offset="0%" stopColor="rgba(154,168,255,0.26)" />
-          <stop offset="55%" stopColor="rgba(154,168,255,0.05)" />
-          <stop offset="100%" stopColor="rgba(154,168,255,0)" />
-        </radialGradient>
-        <linearGradient id={lid} x1={fx} y1="0" x2={w} y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="rgba(226,231,255,0.6)" />
-          <stop offset="100%" stopColor="rgba(226,231,255,0.06)" />
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(244,242,237,0.16)" />
+          <stop offset="100%" stopColor="rgba(244,242,237,0.05)" />
         </linearGradient>
       </defs>
 
       <rect width={w} height={h} fill="var(--ink)" />
-      <rect width={w} height={h} fill={`url(#${gid})`} opacity={o} />
 
-      <g opacity={o}>
-        {paths.map((d, i) => (
-          <path
-            key={i}
-            d={d}
-            fill="none"
-            stroke="rgba(154,168,255,0.2)"
-            strokeWidth="0.9"
-          />
-        ))}
-        <path
-          d={`M${fx.toFixed(1)} ${fy.toFixed(1)}H${w}`}
-          stroke="rgba(154,168,255,0.16)"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d={`M${fx.toFixed(1)} ${fy.toFixed(1)}H${w}`}
-          stroke={`url(#${lid})`}
-          strokeWidth="1.3"
-        />
-        <circle cx={fx} cy={fy} r="3.2" fill="rgba(235,238,255,0.9)" />
-        <circle cx={fx} cy={fy} r="9" fill="rgba(154,168,255,0.18)" />
-      </g>
+      {paths.map((d, i) => (
+        <path key={i} d={d} stroke="rgba(244,242,237,0.07)" strokeWidth="0.9" fill="none" />
+      ))}
+
+      <text
+        x={tx}
+        y={ty}
+        fill={`url(#${gid})`}
+        fontFamily="var(--font-geist-sans), sans-serif"
+        fontSize={h * 0.74}
+        fontWeight="600"
+        letterSpacing={-h * 0.038}
+      >
+        {text}
+      </text>
     </svg>
   );
 }

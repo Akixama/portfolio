@@ -73,7 +73,7 @@ export function ProjectCard({
           </div>
           <div>
             <div className="k">LAST PUSH</div>
-            <div className="v">{lastPush ? ago(lastPush) : p.repo ? "—" : "private"}</div>
+            <div className="v">{lastPush ? ago(lastPush) : p.repo ? "not yet" : "private"}</div>
           </div>
           <div>
             <div className="k">{commits ? "PUSHES" : "BUILT WITH"}</div>

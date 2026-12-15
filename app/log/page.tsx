@@ -19,25 +19,23 @@ export const metadata: Metadata = {
 
 export default async function LogPage() {
   const snapshot = await getSnapshot();
-  const { strands } = buildView(snapshot);
+  buildView(snapshot);
 
   const repos = new Set(snapshot.pushes.map((p) => p.repo)).size;
 
   return (
     <>
       <PageHero
-        strands={strands}
-        pushes={snapshot.pushes}
         eyebrow={snapshot.live ? "Read live from GitHub" : "From the last good read"}
         title="Everything, as it went out."
-        sub="The ship line in the background fires on these pushes. This is the list behind it — real commits, in order, with the time each one happened."
+        sub="Real commits, in order, with the time each one happened. This is the whole of what GitHub will tell you about how the last three months went."
         aside={
           <BigNumbers
             items={[
               { v: <CountUp to={snapshot.recentCommits} />, label: "commits, 90 days" },
               { v: <CountUp to={repos} />, label: "repos touched" },
               {
-                v: snapshot.lastPush ? ago(snapshot.lastPush) : "—",
+                v: snapshot.lastPush ? ago(snapshot.lastPush) : "not yet",
                 label: "since the last one",
               },
             ]}
@@ -62,7 +60,7 @@ export default async function LogPage() {
           title="Pushes"
           note={
             snapshot.live
-              ? "GitHub's public event feed holds roughly the last 300 events, so this list thins out as it goes back. Private repos do not appear here at all — Becoming and Shelter Rock are missing from it for that reason, not for lack of work."
+              ? "GitHub's public event feed holds roughly the last 300 events, so this list thins out as it goes back. Private repos do not appear at all, which is why Becoming and Shelter Rock are missing from it. That is the feed's limit, not a gap in the work."
               : "GitHub did not answer when this page was built. Rather than invent a list, there is none."
           }
         >

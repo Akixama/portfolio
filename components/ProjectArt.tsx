@@ -5,28 +5,29 @@ import { ProjectMark } from "./ProjectMark";
 /**
  * A project's picture.
  *
- * Underneath is always its own ship mark, seeded from the slug, so nothing is ever a blank
- * square. On top goes the product's real artwork where it has some: a banner or share image
- * fills the frame edge to edge, a logo or token mark sits centred on the line with a soft
- * halo behind it. Projects with no artwork of their own show the mark alone — still their
- * shape, not a placeholder.
+ * Where the product has artwork of its own, that is what you see: a banner or share image
+ * fills the frame, a logo or token mark sits contained and centred so a wide one and a tall
+ * one both land right. Everything else falls back to a mark drawn from the slug, which is
+ * still that project's own shape rather than an empty box.
  */
 export function ProjectArt({
   p,
-  height = 148,
+  height = 156,
   priority = false,
+  sizes = "(max-width: 760px) 100vw, 420px",
 }: {
   p: Project;
   height?: number;
   priority?: boolean;
+  sizes?: string;
 }) {
-  const dim = p.status === "archived";
-
   return (
     <span className="art" style={{ height }}>
-      <span className="art-mark">
-        <ProjectMark slug={p.slug} h={height} dim={dim} />
-      </span>
+      {!p.art && (
+        <span className="art-mark">
+          <ProjectMark slug={p.slug} label={p.name} h={height} />
+        </span>
+      )}
 
       {p.art?.fit === "cover" && (
         <Image
@@ -34,22 +35,27 @@ export function ProjectArt({
           src={p.art.src}
           alt=""
           fill
-          sizes="(max-width: 760px) 100vw, 420px"
+          sizes={sizes}
           priority={priority}
           style={{ objectPosition: p.art.position ?? "center" }}
         />
       )}
 
       {p.art?.fit === "logo" && (
-        <span className="art-logo">
-          <Image
-            src={p.art.src}
-            alt=""
-            width={Math.round(height * 0.42)}
-            height={Math.round(height * 0.42)}
-            priority={priority}
-          />
-        </span>
+        <>
+          <span className="art-mark">
+            <ProjectMark slug={p.slug} label={p.name} h={height} />
+          </span>
+          <span className={`art-logo${p.art.plate ? " art-logo-plated" : ""}`}>
+            {p.art.plate ? (
+              <span className="plate">
+                <Image src={p.art.src} alt="" fill sizes="240px" priority={priority} />
+              </span>
+            ) : (
+              <Image src={p.art.src} alt="" fill sizes="220px" priority={priority} />
+            )}
+          </span>
+        </>
       )}
 
       <span className="art-shade" aria-hidden="true" />

@@ -11,15 +11,16 @@ const NAV = [
   { href: "/about", label: "About" },
 ];
 
+/** A crescent: a bone disc with the ground cut out of it. Nothing else on the site is round. */
 function LogoMark() {
   return (
-    <svg className="logo-mark" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
-      <path d="M0 2.5C5 2.5 8 7 13 7" stroke="var(--accent)" strokeWidth="1" opacity="0.5" />
-      <path d="M0 6C5 6 8 7 13 7" stroke="var(--accent)" strokeWidth="1" opacity="0.7" />
-      <path d="M0 13.5C5 13.5 8 7 13 7" stroke="var(--accent)" strokeWidth="1" opacity="0.5" />
-      <path d="M0 10C5 10 8 7 13 7" stroke="var(--accent)" strokeWidth="1" opacity="0.7" />
-      <path d="M13 7H22" stroke="var(--accent-hi)" strokeWidth="1.4" strokeLinecap="round" />
-      <circle cx="13" cy="7" r="2" fill="var(--accent-hi)" />
+    <svg className="logo-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <mask id="aki-crescent">
+        <rect width="18" height="18" fill="black" />
+        <circle cx="9" cy="9" r="8" fill="white" />
+        <circle cx="13.2" cy="6.4" r="6.4" fill="black" />
+      </mask>
+      <rect width="18" height="18" fill="var(--text)" mask="url(#aki-crescent)" />
     </svg>
   );
 }
@@ -83,10 +84,8 @@ export function Footer({ asOf, live }: { asOf: string; live: boolean }) {
     <footer className="footer">
       <div className="wrap footer-in">
         <div>
-          <div style={{ color: "var(--text-2)" }}>Aki — Alli Anjolaoluwa</div>
-          <div style={{ marginTop: 4 }}>
-            Full stack and onchain. Lagos, Nigeria.
-          </div>
+          <div style={{ color: "var(--text-2)" }}>Aki, Alli Anjolaoluwa</div>
+          <div style={{ marginTop: 4 }}>Full stack and onchain. Available for work.</div>
           <div className="mono" style={{ marginTop: 10, fontSize: 12 }}>
             {live ? "Numbers read live from GitHub" : "Numbers as of"}{" "}
             {new Date(asOf).toLocaleString("en-GB", {

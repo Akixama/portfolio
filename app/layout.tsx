@@ -15,15 +15,15 @@ export const revalidate = 1800;
 export const metadata: Metadata = {
   metadataBase: new URL("https://aki-portfolio-one.vercel.app"),
   title: {
-    default: "Aki — full stack and onchain",
+    default: "Aki, full stack and onchain",
     template: "%s · Aki",
   },
   description:
-    "Alli Anjolaoluwa (Aki) builds products end to end: web apps people pay for, and onchain tools on Solana and Elysium. Seventeen things shipped, each one open to look at.",
+    "Alli Anjolaoluwa (Aki) builds products end to end: web apps people pay for, and onchain tools on Solana and Elysium. Ten products, most of them live, all of them open to look at.",
   openGraph: {
-    title: "Aki — full stack and onchain",
+    title: "Aki, full stack and onchain",
     description:
-      "Web apps people pay for, and onchain tools on Solana and Elysium. Seventeen things shipped.",
+      "Web apps people pay for, and onchain tools on Solana and Elysium. Ten products, most of them live.",
     type: "website",
   },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },

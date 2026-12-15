@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getSnapshot } from "@/lib/github";
 import { buildView } from "@/lib/view";
 import { PROJECTS, FEATURED } from "@/lib/projects";
-import { ShipLine } from "@/components/ShipLine";
+import { HeroWall } from "@/components/HeroWall";
 import { ShipLog } from "@/components/ShipLog";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CountUp } from "@/components/CountUp";
@@ -14,27 +14,27 @@ export const revalidate = 1800;
 const HOW = [
   {
     t: "Start from the thing itself",
-    b: "Before any design, I find the one object the product is actually about — a tip jar, a launch, a liquidation, a 31-day streak — and build the interface out from that. It is why none of these sites look like each other.",
+    b: "Before any design, I find the one object a product is actually about: a launch, a liquidation, a 31-day streak. The interface gets built out from that. It is why none of these look like each other.",
   },
   {
     t: "Ship narrow, ship whole",
-    b: "A small thing that works end to end beats a big thing that half works. Every project here went out as something a stranger could finish using on the first try, then grew.",
+    b: "A small thing that works end to end beats a big thing that half works. Everything here went out as something a stranger could finish using on the first try, then grew.",
   },
   {
     t: "Say the catch out loud",
-    b: "If a thing is on a devnet, holds keys in your browser, trades on paper or needs my machine to be on, that sentence goes on the page. Nobody has ever been annoyed to be told early.",
+    b: "If a thing runs on a machine I turn on, holds keys in your browser, or is still being hardened, that sentence goes on the page. Nobody has ever been annoyed to be told early.",
   },
   {
     t: "Make the numbers checkable",
-    b: "Every figure on this site is read from GitHub when the page is built, and the footer says when. If it cannot be checked, it does not get to be a number.",
+    b: "Every figure on this site is read from GitHub, and the footer says when. If it cannot be checked, it does not get to be a number.",
   },
   {
     t: "Leave it running",
-    b: "Shipping is not the end of the work. Nine of these are live right now, and most of them have had a push since they launched.",
+    b: "Shipping is not the end of the work. Most of these are live right now, and most have had a push since they launched.",
   },
 ];
 
-const STACK: { group: string; items: string[]; note: string }[] = [
+const STACK = [
   {
     group: "Front of the product",
     items: ["TypeScript", "React", "Next.js", "Tailwind", "Canvas"],
@@ -47,7 +47,7 @@ const STACK: { group: string; items: string[]; note: string }[] = [
   },
   {
     group: "On chain",
-    items: ["Rust", "Anchor", "Solana", "Solidity", "Viem", "EIP-7702"],
+    items: ["Rust", "Anchor", "Solana", "Solidity", "Viem"],
     note: "Reached for when a product needs to move value or settle something, not by default.",
   },
   {
@@ -59,28 +59,27 @@ const STACK: { group: string; items: string[]; note: string }[] = [
 
 export default async function Home() {
   const snapshot = await getSnapshot();
-  const { strands, pushedAt, pushCounts } = buildView(snapshot);
+  const { pushedAt, pushCounts } = buildView(snapshot);
 
   const total = PROJECTS.length;
   const live = PROJECTS.filter((p) => p.status === "live").length;
 
   return (
     <>
-      <section className="hero-xl">
-        <ShipLine strands={strands} pushes={snapshot.pushes} />
-        <div className="wrap hero-xl-in">
-          <span className="eyebrow">Alli Anjolaoluwa · Lagos</span>
+      <section className="hero">
+        <HeroWall />
+        <div className="wrap hero-in">
+          <span className="eyebrow">Alli Anjolaoluwa</span>
 
           <h1 className="display">
-            <span className="accent">{total}</span> things shipped.
+            I build things,
             <br />
-            <span className="accent">{live}</span> of them still live.
+            then I ship them.
           </h1>
 
           <p className="hero-sub">
-            I&apos;m Aki. I build products end to end — the interface, the logic underneath it, and
-            the on-chain program when one is needed. Everything is below, with the push history to
-            back it up.
+            {total} products behind this page. {live} of them are live right now, and you can open
+            every one. Web apps people pay for, and onchain tools on Solana and Elysium.
           </p>
 
           <div className="hero-actions">
@@ -109,31 +108,10 @@ export default async function Home() {
               <div className="hn-l">commits in the last 90 days</div>
             </div>
             <div>
-              <div className="hn-v">{snapshot.lastPush ? ago(snapshot.lastPush) : "—"}</div>
+              <div className="hn-v">{snapshot.lastPush ? ago(snapshot.lastPush) : "recently"}</div>
               <div className="hn-l">since the last push</div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="wrap band">
-        <div className="band-head">
-          <div>
-            <span className="eyebrow">Ship log</span>
-            <h2 className="h2xl">Watch it ship.</h2>
-          </div>
-          <Link href="/log" className="link-arrow">
-            Full history
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
-        </div>
-        <ShipLog pushes={snapshot.pushes} />
-        <div className="panel-note">
-          {snapshot.live
-            ? "Read from the GitHub event feed, newest first. Each card carries its own timestamp — nothing here is replayed as if it just happened."
-            : "GitHub did not answer when this page was built, so the strip is empty rather than filled with something invented."}
         </div>
       </section>
 
@@ -160,6 +138,27 @@ export default async function Home() {
               commits={pushCounts[p.slug]}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="wrap band">
+        <div className="band-head">
+          <div>
+            <span className="eyebrow">Ship log</span>
+            <h2 className="h2xl">Watch it ship.</h2>
+          </div>
+          <Link href="/log" className="link-arrow">
+            Full history
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </div>
+        <ShipLog pushes={snapshot.pushes} />
+        <div className="panel-note">
+          {snapshot.live
+            ? "Read from the GitHub event feed, newest first. Each card carries its own timestamp, so nothing here is replayed as if it just happened."
+            : "GitHub did not answer when this page was built, so the strip is empty rather than filled with something invented."}
         </div>
       </section>
 
@@ -221,19 +220,14 @@ export default async function Home() {
               its scheduled messaging.
             </p>
             <p>
-              If you want to see how I write code rather than how I write about it, almost all of
-              it is public on GitHub, including the half-finished parts.
+              If you want to see how I write code rather than how I write about it, most of it is
+              public on GitHub, including the half-finished parts.
             </p>
             <div style={{ display: "flex", gap: 12, marginTop: 24, flexWrap: "wrap" }}>
               <Link href="/contact" className="btn btn-accent btn-lg">
                 Start a conversation
               </Link>
-              <a
-                href="https://github.com/Akixama"
-                target="_blank"
-                rel="noopener"
-                className="btn btn-lg"
-              >
+              <a href="https://github.com/Akixama" target="_blank" rel="noopener" className="btn btn-lg">
                 Read the code
               </a>
             </div>
@@ -247,8 +241,8 @@ export default async function Home() {
               ]}
             />
             <p style={{ marginTop: 26, color: "var(--text-2)", fontSize: 15, lineHeight: 1.65 }}>
-              The two client projects have private repos, which is why those counts differ. Every
-              other thing on this site can be read line by line.
+              The client projects have private repos, which is why those counts differ. Everything
+              else here can be read line by line.
             </p>
           </div>
         </div>

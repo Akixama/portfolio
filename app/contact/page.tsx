@@ -5,7 +5,7 @@ import { buildView } from "@/lib/view";
 import { PROJECTS } from "@/lib/projects";
 import { PageHero, Panel } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
-import { Indicator } from "@/components/Indicators";
+import { Indicator, Dash } from "@/components/Indicators";
 import { ago } from "@/lib/format";
 
 export const revalidate = 1800;
@@ -18,15 +18,13 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const snapshot = await getSnapshot();
-  const { strands } = buildView(snapshot);
+  buildView(snapshot);
 
   const live = PROJECTS.filter((p) => p.status === "live").length;
 
   return (
     <>
       <PageHero
-        strands={strands}
-        pushes={snapshot.pushes}
         eyebrow="Open to work"
         title="Tell me what you're building."
         sub="Product work end to end, client builds, or a hard question about one of the projects. Say what it is and when you need it, and I will tell you straight away whether I am the right person."
@@ -53,18 +51,18 @@ export default async function ContactPage() {
                 <Indicator status="live" />
                 <span>
                   I reply to everything, usually inside a day. If it has been three days, the mail
-                  went missing — send it again.
+                  went missing, so send it again.
                 </span>
               </div>
               <div className="tick">
                 <Indicator status="live" />
                 <span>
                   {live} of the things on this site are live right now. Open one before you write
-                  and tell me what you would change — that is the most useful first message.
+                  and tell me what you would change. That is the most useful first message.
                 </span>
               </div>
               <div className="tick">
-                <Indicator status="prototype" />
+                <Dash />
                 <span>
                   I will say no if I am not the right person for it, rather than take it and go
                   quiet.

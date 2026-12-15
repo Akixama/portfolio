@@ -5,7 +5,7 @@ import { buildView } from "@/lib/view";
 import { PROJECTS } from "@/lib/projects";
 import { PageHero, BigNumbers, Panel } from "@/components/PageHero";
 import { CountUp } from "@/components/CountUp";
-import { Indicator } from "@/components/Indicators";
+import { Indicator, Dash } from "@/components/Indicators";
 
 export const revalidate = 1800;
 
@@ -24,12 +24,12 @@ const STORY = [
   {
     when: "Jul 2026",
     t: "The first thing on chain",
-    b: "TipOnSol: an Anchor program, a shareable link, SOL arriving in a wallet that was not mine. Still up, still the clearest thing I have built.",
+    b: "An Anchor tip jar: a shareable link, and SOL arriving in a wallet that was not mine. It is not on this site any more, but it is the point everything after it started from.",
   },
   {
     when: "Aug 2026",
     t: "Looking at what wallets do",
-    b: "Rugout and Lockstep. One reads a token's holders as behaviour instead of a score, the other trades migrations with keys that never leave the browser. This is where I stopped building demos.",
+    b: "Rugout. Reading a token's holders as behaviour instead of a score, so you can tell a crowd from one person with ten wallets. This is where I stopped building demos.",
   },
   {
     when: "Oct 2026",
@@ -39,35 +39,35 @@ const STORY = [
   {
     when: "Nov 2026",
     t: "A chain, and a trading desk",
-    b: "Salvo, built from the Gatling paper, down to a block every 10 ms with sealed transactions. Myrimdon and Oryn on Elysium. A fighting game, because the timeline deserved one.",
+    b: "Salvo, built from the Gatling paper, down to a block every 10 ms with sealed transactions. Oryn on Elysium. A fighting game, because the timeline deserved one.",
   },
   {
     when: "Dec 2026",
     t: "Proofs, and a product people pay for",
-    b: "Becoming, which sells and delivers a 31-day programme to real customers. Noxxmint. Airbag. And the Lean 4 work: a verified sBPF JIT, and a trading desk that wants a proof before your wallet signs.",
+    b: "Becoming, which sells and delivers a 31-day programme to real customers. Noxxmint. Airbag. And Leanpad, where a Lean 4 proof has to clear before a wallet is asked to sign.",
   },
 ];
 
 const FAQ = [
   {
     q: "What do you actually want to be hired for?",
-    a: "Shipping the first working version of a product, end to end — interface, data, and the on-chain part if there is one. I am most useful early, when the thing does not exist yet and someone needs it to exist by a date.",
+    a: "Shipping the first working version of a product, end to end: interface, data, and the on-chain part if there is one. I am most useful early, when the thing does not exist yet and someone needs it to exist by a date.",
   },
   {
     q: "Is all of this really yours?",
-    a: "Yes, and you can check: almost every project here links to its own public repo, with its commit history. The two client projects (Becoming and Shelter Rock) have private repos because they belong to clients, and their cards say so rather than quietly linking somewhere else.",
+    a: "Yes, and you can check. Most projects here link to their own public repo, with the commit history. The two client projects, Becoming and Shelter Rock, have private repos because they belong to clients, and their cards say so rather than quietly linking somewhere else.",
   },
   {
-    q: "Some of these are prototypes. Why list them?",
-    a: "Because calling a prototype a product is the thing I would least like to be caught doing. TagTip runs on a demo ledger. Stock Steward trades on paper. Leanpad is not finished. Each one says that on its own page, in those words.",
+    q: "Why only ten things?",
+    a: "Because a long list is not the same as a strong one. The practice repos, the prototypes that never left a demo ledger, and the ideas another project replaced are all off this site. What is left is what someone can open or read the code of, and judge.",
   },
   {
     q: "Which ones can you not break?",
-    a: "Salvo runs on a machine I turn on, so it goes quiet when that machine is off. Oryn's board depends on a node I do not own. Anything with a devnet or a demo ledger behind it is not carrying real money and does not claim to.",
+    a: "Salvo runs on a machine I turn on, so it goes quiet when that machine is off. Oryn's board depends on a node I do not own. Noxxmint is in beta and says so. Each of those sentences is on the project's own page, not buried here.",
   },
   {
     q: "Do you work with formal verification seriously, or is it a flourish?",
-    a: "Seriously, and recently. Lean SVM is a Lean 4 toolchain for Solana programs with a verified sBPF-to-x86-64 JIT. Leanpad is the product idea on top of it. It is the newest thing I do and the part I would most want a hard question about.",
+    a: "Seriously, and recently. Leanpad has Lean 4 check a mint and a quote and discharge the obligation before a transaction is offered to a wallet, on a toolchain that compiles Solana programs from Lean and runs them on a verified JIT. It is the newest thing I do and the part I would most want a hard question about.",
   },
   {
     q: "Where are the numbers on this site from?",
@@ -77,23 +77,22 @@ const FAQ = [
 
 export default async function AboutPage() {
   const snapshot = await getSnapshot();
-  const { strands } = buildView(snapshot);
+  buildView(snapshot);
 
   const chains = new Set(PROJECTS.map((p) => p.chain).filter(Boolean));
+  const live = PROJECTS.filter((p) => p.status === "live").length;
 
   return (
     <>
       <PageHero
-        strands={strands}
-        pushes={snapshot.pushes}
         eyebrow="About"
-        title="Seventeen things in six months."
-        sub="I started this year reading the Rust book. I am ending it with a verified JIT, a chain that does a block every 10 ms, and a product that takes card payments from real customers."
+        title="Six months, ten products."
+        sub="I started this year reading the Rust book. I am ending it with a chain that does a block every 10 ms, a proof checker standing between a quote and a wallet, and a product taking card payments from real customers."
         aside={
           <BigNumbers
             items={[
-              { v: <CountUp to={PROJECTS.length} />, label: "projects" },
-              { v: <CountUp to={chains.size} />, label: "chains and platforms" },
+              { v: <CountUp to={PROJECTS.length} />, label: "products" },
+              { v: <CountUp to={live} />, label: "live" },
               { v: <CountUp to={snapshot.publicRepos} />, label: "public repos" },
             ]}
           />
@@ -112,10 +111,10 @@ export default async function AboutPage() {
           <div className="open-grid" style={{ marginTop: 26 }}>
             <div>
               <p style={{ fontSize: 16, lineHeight: 1.7 }}>
-                I&apos;m Alli Anjolaoluwa — Aki — a full stack developer in Lagos. I build the parts
-                people touch and the parts underneath them, and I reach for Rust, Anchor or Solidity
-                when a product genuinely needs to settle something on chain rather than because it
-                sounds better in a pitch.
+                I am Alli Anjolaoluwa, Aki. I am a full stack developer. I build the parts people
+                touch and the parts underneath them, and I reach for Rust, Anchor or Solidity when a
+                product genuinely needs to settle something on chain, not because it sounds better
+                in a pitch.
               </p>
               <p style={{ fontSize: 16, lineHeight: 1.7 }}>
                 Most of what I enjoy is the hour where a vague idea turns into something a stranger
@@ -157,8 +156,8 @@ export default async function AboutPage() {
             <div className="tick">
               <Indicator status="live" />
               <span>
-                Every live link on this site resolves. I checked them, and the status pills are set
-                from what is actually running, not from what I hoped would be.
+                Every live link on this site resolves. I checked them, and the status on each card
+                is set from what is actually running, not from what I hoped would be.
               </span>
             </div>
             <div className="tick">
@@ -169,30 +168,31 @@ export default async function AboutPage() {
               </span>
             </div>
             <div className="tick">
-              <Indicator status="prototype" />
-              <span>
-                Prototypes are labelled prototypes. TagTip and Stock Steward move no real money, and
-                their own pages say so first.
-              </span>
-            </div>
-            <div className="tick">
-              <Indicator status="research" />
-              <span>
-                Research is labelled research. Leanpad is not finished and Lean SVM is a toolchain,
-                not a product you can buy.
-              </span>
-            </div>
-            <div className="tick">
-              <Indicator status="archived" />
-              <span>
-                Sift is archived and marked archived. Rugout is where that idea actually went.
-              </span>
-            </div>
-            <div className="tick">
               <Indicator status="beta" />
               <span>
+                Beta means beta. Noxxmint and Oryn are open, and each one says on its own page which
+                part is still being hardened.
+              </span>
+            </div>
+            <div className="tick">
+              <Indicator status="building" />
+              <span>
+                Leanpad is not finished, and its page says that before it says anything else. A
+                proof covers what it states and nothing more.
+              </span>
+            </div>
+            <div className="tick">
+              <Dash />
+              <span>
                 Nothing on this site is audited. If you are putting real money through an onchain
-                thing I built, read the code first — that is why it is public.
+                thing I built, read the code first. That is why it is public.
+              </span>
+            </div>
+            <div className="tick">
+              <Dash />
+              <span>
+                This is ten projects, not everything I have written. The rest is on GitHub if you
+                want to go looking.
               </span>
             </div>
           </div>
@@ -217,16 +217,15 @@ export default async function AboutPage() {
                 rather judge the code than read about it, the GitHub profile has nearly all of it,
                 unfinished parts included.
               </p>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Working across {chains.size} chains and platforms, and happy to work in none of them
+                if a product does not need one.
+              </p>
               <div style={{ display: "flex", gap: 12, marginTop: 22, flexWrap: "wrap" }}>
                 <Link href="/contact" className="btn btn-accent btn-lg">
                   Start a conversation
                 </Link>
-                <a
-                  href="https://github.com/Akixama"
-                  target="_blank"
-                  rel="noopener"
-                  className="btn btn-lg"
-                >
+                <a href="https://github.com/Akixama" target="_blank" rel="noopener" className="btn btn-lg">
                   Read the code
                 </a>
               </div>
