@@ -1157,3 +1157,151 @@ select.input { font-family: var(--font); cursor: pointer; }
   .cform-foot { flex-direction: column; align-items: flex-start; gap: 16px; }
   .cform-foot .btn { width: 100%; }
 }
+
+/* ---------- project art ---------- */
+
+.art {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.art-mark {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 520ms var(--ease), opacity 320ms var(--ease);
+}
+
+.art-mark svg { width: 100%; height: 100%; display: block; }
+
+.art-cover {
+  object-fit: cover;
+  opacity: 0.82;
+  transform: scale(1.02);
+  transition: transform 560ms var(--ease), opacity 320ms var(--ease), filter 320ms var(--ease);
+  filter: saturate(0.9) contrast(1.03);
+}
+
+.art-logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition: transform 520ms var(--ease);
+}
+
+.art-logo::before {
+  content: "";
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22), transparent 68%);
+}
+
+.art-logo img {
+  position: relative;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+}
+
+.art-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 8, 11, 0.12), rgba(7, 8, 11, 0.55));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover .art-cover { transform: scale(1.07); opacity: 0.94; filter: saturate(1) contrast(1); }
+  .pcard:hover .art-logo { transform: scale(1.07) translateY(-2px); }
+  .pcard:hover .art-mark { transform: scale(1.05); }
+}
+
+/* ---------- page transition and entrances ---------- */
+
+.page-in { animation: pageIn 460ms var(--ease) both; }
+
+@keyframes pageIn {
+  from { opacity: 0; filter: blur(7px); transform: translateY(8px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* The home hero lands a line at a time. */
+.hero-xl-in > * { animation: heroIn 640ms var(--ease) both; }
+.hero-xl-in > :nth-child(1) { animation-delay: 60ms; }
+.hero-xl-in > :nth-child(2) { animation-delay: 130ms; }
+.hero-xl-in > :nth-child(3) { animation-delay: 220ms; }
+.hero-xl-in > :nth-child(4) { animation-delay: 310ms; }
+.hero-xl-in > :nth-child(5) { animation-delay: 400ms; }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(16px); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.page-hero-main > * { animation: heroIn 560ms var(--ease) both; }
+.page-hero-main > :nth-child(2) { animation-delay: 90ms; }
+.page-hero-main > :nth-child(3) { animation-delay: 160ms; }
+.page-hero-main > :nth-child(4) { animation-delay: 230ms; }
+.page-hero-aside { animation: heroIn 640ms var(--ease) 260ms both; }
+
+/* The nav's active pill slides rather than blinking on. */
+.nav a { position: relative; }
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms var(--ease);
+}
+
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav a[aria-current="page"]::after { transform: scaleX(0); }
+
+/* Rows and ticks nudge on hover, so a list feels like a tool rather than a page. */
+.log-row, .tick { transition: background-color 150ms var(--ease), padding-left 200ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .log-row:hover, .row:hover { padding-left: 10px; }
+  .faq summary:hover { padding-left: 6px; }
+}
+
+.faq summary { transition: color 140ms var(--ease), padding-left 200ms var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .hero-xl-in > *, .page-hero-main > *, .page-hero-aside {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* Three hero numbers stay three across on a phone rather than orphaning the last one. */
+@media (max-width: 760px) {
+  .hero-numbers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .hero-numbers > div { padding: 0 8px; }
+  .hero-numbers .hn-v { font-size: 22px; }
+  .hero-numbers .hn-l { font-size: 11px; line-height: 15px; }
+
+  .bignums { width: 100%; }
+  .bignums > div { padding: 0 14px; flex: 1 1 0; min-width: 0; }
+  .bignums .hn-v { font-size: 24px; }
+}

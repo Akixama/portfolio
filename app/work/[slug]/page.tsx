@@ -6,7 +6,7 @@ import { buildView } from "@/lib/view";
 import { PROJECTS, bySlug, STATUS_LABEL } from "@/lib/projects";
 import { PageHero, BigNumbers, Panel } from "@/components/PageHero";
 import { StatusPill, Indicator } from "@/components/Indicators";
-import { ProjectMark } from "@/components/ProjectMark";
+import { ProjectArt } from "@/components/ProjectArt";
 import { ProjectCard } from "@/components/ProjectCard";
 import { monthLabel, ago } from "@/lib/format";
 
@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 height: 150,
               }}
             >
-              <ProjectMark slug={p.slug} h={150} dim={p.status === "archived"} />
+              <ProjectArt p={p} height={150} priority />
             </div>
             <BigNumbers
               items={[

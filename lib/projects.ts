@@ -30,6 +30,13 @@ export type Project = {
   chain?: string;
   /** Shown on the detail page as the honest caveat. */
   caveat?: string;
+  /**
+   * The project's own picture, taken from the product itself: its banner, its share image or
+   * its mark. `cover` fills the card edge to edge; `logo` sits centred on the generated ship
+   * mark. Projects with no art of their own show the mark alone, which is still their own
+   * shape — seeded from the slug — rather than a blank square.
+   */
+  art?: { src: string; fit: "cover" | "logo"; position?: string };
   kind: "product" | "client" | "research" | "toy";
   featured: boolean;
 };
@@ -52,6 +59,7 @@ export const PROJECTS: Project[] = [
     shipped: "2026-12",
     stack: ["Next.js", "Supabase", "Paystack", "TypeScript"],
     caveat: "Client work, so the code is private. The product is open to anyone.",
+    art: { src: "/projects/becoming.png", fit: "cover", position: "center 34%" },
     kind: "client",
     featured: true,
   },
@@ -74,6 +82,7 @@ export const PROJECTS: Project[] = [
     chain: undefined,
     caveat:
       "Every message needs its own unchecked-by-default permission, and a provider accepting a message is not proof it arrived. Failed sends wait for staff rather than retrying on their own.",
+    art: { src: "/projects/shelter-rock.png", fit: "logo" },
     kind: "client",
     featured: true,
   },
@@ -95,6 +104,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Anchor", "Rust", "Solana"],
     chain: "Solana",
     caveat: "In beta. Private holdings are the part still being hardened.",
+    art: { src: "/projects/noxxmint.svg", fit: "logo" },
     kind: "product",
     featured: true,
   },
@@ -115,6 +125,7 @@ export const PROJECTS: Project[] = [
     shipped: "2026-12",
     stack: ["TypeScript", "Next.js", "Solana RPC"],
     chain: "Solana",
+    art: { src: "/projects/onchain-wrapped.png", fit: "cover" },
     kind: "product",
     featured: true,
   },
@@ -137,6 +148,7 @@ export const PROJECTS: Project[] = [
     chain: "Elysium",
     caveat:
       "Buys are capped per wallet, there is a 5% price floor on every buy and sale, and the kit takes 2% of HYPE spent on a launch. All of it is stated in the app before you sign.",
+    art: { src: "/projects/myrimdon.png", fit: "logo" },
     kind: "product",
     featured: true,
   },
@@ -159,6 +171,7 @@ export const PROJECTS: Project[] = [
     chain: "Solana-compatible",
     caveat:
       "The chain runs on a machine I turn on. If the site says Connecting, it is off, and the numbers will not move.",
+    art: { src: "/projects/salvo.svg", fit: "logo" },
     kind: "product",
     featured: true,
   },
@@ -180,6 +193,7 @@ export const PROJECTS: Project[] = [
     stack: ["Solidity", "TypeScript", "Keeper"],
     chain: "Elysium",
     caveat: "Cover only pays on liquidation. A losing position you close yourself is not covered.",
+    art: { src: "/projects/airbag.png", fit: "cover" },
     kind: "product",
     featured: false,
   },
@@ -302,6 +316,7 @@ export const PROJECTS: Project[] = [
     shipped: "2026-08",
     stack: ["JavaScript", "Solana RPC", "Data UX"],
     chain: "Solana",
+    art: { src: "/projects/rugout.svg", fit: "logo" },
     kind: "product",
     featured: false,
   },

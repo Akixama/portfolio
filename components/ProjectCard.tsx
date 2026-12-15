@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import type { Project } from "@/lib/projects";
 import { monthLabel, ago } from "@/lib/format";
-import { ProjectMark } from "./ProjectMark";
+import { ProjectArt } from "./ProjectArt";
 import { StatusPill } from "./Indicators";
 
 /**
@@ -39,7 +39,7 @@ export function ProjectCard({
       data-reveal-index={index}
     >
       <Link href={`/work/${p.slug}`} className="pcard-art" aria-label={`${p.name}, read more`}>
-        <ProjectMark slug={p.slug} dim={p.status === "archived"} />
+        <ProjectArt p={p} priority={index < 2} />
         <div className="pcard-art-top">
           <span className="pill pill-glass mono" style={{ letterSpacing: "0.06em" }}>
             {String(index + 1).padStart(2, "0")}
