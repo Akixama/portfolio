@@ -69,6 +69,7 @@ export default async function Home() {
     <>
       <section className="hero">
         <div className="wrap hero-in">
+          <div className="hero-text">
           <span className="eyebrow">Alli Anjolaoluwa, and everyone calls me Aki</span>
 
           <Lines lines={["June, the Rust book.", `December, ${word(total)} products.`]} />
@@ -93,6 +94,7 @@ export default async function Home() {
                 Get in touch
               </Link>
             </Magnetic>
+          </div>
           </div>
 
           <Timeline />

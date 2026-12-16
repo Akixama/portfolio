@@ -100,7 +100,7 @@ main { flex: 1; }
 }
 
 .display {
-  font-size: clamp(44px, 8.6vw, 116px);
+  font-size: clamp(36px, 4vw, 70px);
   line-height: 0.94;
   letter-spacing: -0.05em;
   font-weight: 600;
@@ -312,109 +312,134 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 .link-arrow:hover svg { transform: translateX(3px); }
 
 /* ============================================================================
-   The hero: six months you can move through.
+   The hero: a composition, not a centred line in a void.
 
-   An axis from June to December, a node on every month that shipped, and the
-   work's own artwork behind the headline changing as the playhead passes. On
-   load it sweeps the whole way once so the thing announces itself as movable;
-   after that it answers to hover, drag and the arrow keys.
+   Left: who, what, and the two things worth clicking. Right: a framed panel
+   showing whichever month the axis is on, with the work's own artwork sharp
+   inside it. The axis runs under both. On a wide screen the space is filled
+   with something worth reading rather than with air.
    ========================================================================== */
 
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: min(880px, calc(100vh - 62px));
-  display: flex;
-  align-items: center;
   border-bottom: 1px solid var(--line);
-  background: var(--ink);
-}
-
-.tl-art { position: absolute; inset: 0; pointer-events: none; }
-
-.tl-shot {
-  position: absolute;
-  inset: -4%;
-  opacity: 0;
-  transform: scale(1.08) translateY(12px);
-  filter: grayscale(0.55) brightness(0.72) blur(2px);
-  transition: opacity 760ms var(--ease), transform 1400ms var(--ease);
-}
-
-/* Atmosphere, not a slide. You should feel the month change behind the words and never be
-   tempted to read what is back there. */
-.tl-shot.on { opacity: 0.33; transform: scale(1) translateY(0); }
-.tl-shot.past { opacity: 0; transform: scale(1.02) translateY(-10px); }
-
-/* A scrim so the headline always wins, whatever is behind it. */
-.tl-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
   background:
-    radial-gradient(78% 58% at 50% 44%, rgba(8, 8, 10, 0.99) 0%, rgba(8, 8, 10, 0.95) 44%, rgba(8, 8, 10, 0.6) 100%),
-    linear-gradient(to bottom, var(--ink) 2%, rgba(8, 8, 10, 0.55) 24%, rgba(8, 8, 10, 0.66) 74%, var(--ink) 99%);
+    radial-gradient(120% 90% at 78% 8%, rgba(244, 242, 237, 0.05), transparent 58%),
+    var(--ink);
 }
 
-/* Deliberately unpositioned: the timeline's backdrop and scrim are children of this element
-   but need to measure against .hero, so they go full bleed rather than stopping at the wrap's
-   1280px. Everything else in here is lifted above them instead. */
+.hero .wrap { max-width: 1440px; }
+
 .hero-in {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+  column-gap: 64px;
+  row-gap: clamp(40px, 6vh, 68px);
   align-items: center;
-  text-align: center;
-  padding: clamp(64px, 10vh, 112px) 0;
+  /* Long-hand on purpose: .wrap is on this same element, and a padding shorthand here would
+     wipe out its 32px side gutters. */
+  padding-top: clamp(56px, 8vh, 92px);
+  padding-bottom: clamp(56px, 8vh, 92px);
 }
 
-/* ---------- the axis ---------- */
+/* No max-width here: ch units would resolve against this element's own 15px font, not the
+   display type inside it. The grid column is what sets the measure. */
+.hero-text { min-width: 0; }
+.hero-sub { max-width: 46ch; }
+.hero-actions { display: flex; gap: 18px; margin-top: 32px; flex-wrap: wrap; }
 
-.tl {
-  width: min(840px, 100%);
-  margin-top: clamp(44px, 7vh, 76px);
-  animation: tlIn 900ms var(--ease) 620ms both;
+/* ---------- the month panel ---------- */
+
+.tl-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--card);
+  overflow: hidden;
+  animation: tlIn 820ms var(--ease) 380ms both;
 }
 
 @keyframes tlIn {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
 
-.tl-cap {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  min-height: 26px;
-  animation: capIn 420ms var(--ease) both;
+.tl-panel-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.tl-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 520ms var(--ease), transform 900ms var(--ease);
+}
+
+.tl-shot.on { opacity: 1; transform: none; }
+
+/* A month that shipped nothing still gets a picture: its own name, held quietly. */
+.tl-quiet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(58px, 7vw, 96px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: rgba(244, 242, 237, 0.07);
+  opacity: 0;
+  transition: opacity 420ms var(--ease);
+}
+
+.tl-quiet.on { opacity: 1; }
+
+.tl-panel-body { padding: 20px 22px 22px; }
+.tl-panel-m { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.tl-panel-t {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 8px 0 10px;
+  animation: capIn 400ms var(--ease) both;
+}
+
+.tl-panel-n {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text-2);
+  animation: capIn 440ms var(--ease) both;
 }
 
 @keyframes capIn {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
 }
 
-.tl-cap-m { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.tl-cap-t { font-size: 17px; font-weight: 500; letter-spacing: -0.015em; }
+.tl-panel-ships { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.tl-panel-ships .arc-ship { font-size: 12px; padding: 4px 9px; }
+
+/* ---------- the axis ---------- */
+
+.tl { grid-column: 1 / -1; }
 
 .tl-rail {
   position: relative;
-  height: 58px;
-  margin-top: 20px;
+  height: 56px;
+  /* The end labels centre on their nodes, so the axis is inset to keep JUN and DEC whole. */
+  margin: 0 26px;
   cursor: ew-resize;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.tl-line, .tl-fill {
-  position: absolute;
-  top: 17px;
-  height: 1px;
-  left: 0;
-}
-
+.tl-line, .tl-fill { position: absolute; top: 17px; height: 1px; left: 0; }
 .tl-line { right: 0; background: var(--line-strong); }
 .tl-fill { background: var(--text); transition: width 420ms var(--ease); }
 
@@ -452,8 +477,6 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 .tl-node.done .tl-m { color: var(--text-2); }
 .tl-node.now .tl-m { color: var(--text); }
 
-/* The playhead: a hairline through the axis, so the position reads even on a
-   month with no node of its own. */
 .tl-head {
   position: absolute;
   top: 6px;
@@ -465,21 +488,8 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
   box-shadow: 0 0 14px rgba(244, 242, 237, 0.55);
 }
 
-.tl-live .tl-fill, .tl-live .tl-head { transition-duration: 260ms; }
+.tl-live .tl-fill, .tl-live .tl-head { transition-duration: 240ms; }
 
-.tl-note {
-  margin: 20px auto 0;
-  max-width: 62ch;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-2);
-  animation: capIn 460ms var(--ease) both;
-}
-
-.hero-in > :not(.tl-art):not(.tl-scrim) { position: relative; z-index: 1; }
-.tl-art, .tl-scrim { z-index: 0; }
-
-.hero-actions { display: flex; gap: 18px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
 
 /* ---------- the arc: six months as rows ---------- */
 
@@ -558,10 +568,7 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 /* The artwork drifts against the cursor, a few pixels, behind the card's own frame. */
 .pcard-art { --px: 0; --py: 0; }
 
-.pcard-art .art {
-  transition: transform 620ms var(--ease);
-  will-change: transform;
-}
+.pcard-art .art { transition: transform 620ms var(--ease); will-change: transform; }
 
 .pcard:hover .art {
   transform: scale(1.045) translate3d(calc(var(--px) * -7px), calc(var(--py) * -5px), 0);
@@ -601,8 +608,9 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
   to { opacity: 1; transform: none; }
 }
 
-.hn-v {
+/* ---------- big numbers ---------- */
 
+.hn-v {
   font-size: clamp(28px, 3.2vw, 42px);
   line-height: 1;
   font-weight: 600;
@@ -1212,6 +1220,16 @@ select.input { font-family: var(--font); cursor: pointer; }
   .page-hero-aside { max-width: none; }
   .open-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .arc-row { grid-template-columns: 54px minmax(0, 1fr); }
+
+  .hero .wrap { max-width: 1280px; }
+  .hero-in { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hero-text { max-width: 30rem; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .tl-panel { width: 100%; max-width: 560px; }
+  /* justify-items: center above would shrink the axis to its content, and its month nodes are
+     absolutely positioned, so it would collapse to nothing. */
+  .tl { justify-self: stretch; width: 100%; }
 }
 
 @media (max-width: 760px) {
@@ -1230,13 +1248,10 @@ select.input { font-family: var(--font); cursor: pointer; }
   .line { overflow: visible; }
   .line-in { animation-name: lineFade; }
 
-  .tl { margin-top: 40px; }
   /* Keeps JUN and DEC inside the frame, since their labels centre on the end nodes. */
   .tl-rail { height: 52px; margin-left: 20px; margin-right: 20px; }
   .tl-m { font-size: 10px; letter-spacing: 0.06em; }
-  .tl-cap-t { font-size: 15px; }
-  .tl-note { font-size: 14px; }
-  .tl-shot.on { opacity: 0.2; }
+  .tl-panel-t { font-size: 18px; }
 
   .arc-row { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 22px 0; }
   .arc-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
@@ -1287,9 +1302,9 @@ select.input { font-family: var(--font); cursor: pointer; }
   .page-in, .hero-in > *, .page-hero-main > *, .page-hero-aside { opacity: 1 !important; transform: none !important; }
 
   /* The timeline stays steerable; only its motion goes. */
-  .tl, .tl-cap, .tl-note, .line-in { animation: none !important; }
+  .tl-panel, .tl-panel-t, .tl-panel-n, .line-in { animation: none !important; }
   .line-in { transform: none !important; }
-  .tl-fill, .tl-head, .tl-shot, .tl-dot { transition: none !important; }
+  .tl-fill, .tl-head, .tl-shot, .tl-dot, .tl-quiet { transition: none !important; }
   .mag { transform: none !important; transition: none !important; }
   .rail { transition: none !important; }
   .pcard-art .art { transform: none !important; transition: none !important; }

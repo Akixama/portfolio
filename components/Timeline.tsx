@@ -2,28 +2,29 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { MONTHS } from "@/lib/story";
 import { bySlug } from "@/lib/projects";
 
 /**
- * The hero: six months you can move through.
+ * The hero's right-hand half, and the axis under both halves.
  *
- * An axis from June to December with a node on every month that shipped something. On load a
- * playhead sweeps the whole way once, at speed, and the artwork behind the headline changes as
- * it passes each month. After that it belongs to the visitor: hover it, drag it, or arrow-key
- * it, and the month, the caption and the picture follow.
+ * The month is the state. A panel shows what that month was and the work that went out in it,
+ * with the artwork sharp and framed rather than blurred behind the headline, and the axis
+ * below runs June to December with a node on every month that shipped. On load a playhead
+ * sweeps the whole way once, so the thing announces itself as movable; after that it answers
+ * to hover, drag and the arrow keys.
  *
- * It is the one object on this site that no other portfolio could have, because it is made of
- * his own dates. Reduced motion skips the sweep and lands on December, still fully steerable.
+ * Reduced motion skips the sweep and lands on December, still fully steerable.
  */
 
-const SWEEP_MS = 3400;
-const HOLD_MS = 420;
+const SWEEP_MS = 3200;
+const HOLD_MS = 520;
 
-/** Every project that has artwork, in month order, so the backdrop can cross-fade. */
+/** The artwork for each month, picked once: the first project that shipped then and has any. */
 const SHOTS = MONTHS.map((m) => {
   const p = m.slugs.map(bySlug).find((x) => x?.art);
-  return p?.art ? { key: m.key, art: p.art, name: p.name } : null;
+  return p?.art ?? null;
 });
 
 export function Timeline() {
@@ -34,8 +35,6 @@ export function Timeline() {
   const dragging = useRef(false);
   const swept = useRef(false);
 
-  // The opening sweep. It runs once, it is skippable by touching the rail, and it exists to
-  // show that the axis is a thing you can move before anyone thinks to try.
   useEffect(() => {
     if (swept.current) return;
     swept.current = true;
@@ -50,8 +49,7 @@ export function Timeline() {
     const start = performance.now() + HOLD_MS;
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start) / SWEEP_MS));
-      // Ease out, so it arrives at December rather than slamming into it.
-      const e = 1 - Math.pow(1 - t, 2.4);
+      const e = 1 - Math.pow(1 - t, 2.4); // ease out, so it arrives rather than slams
       setI(Math.round(e * last));
       if (t < 1) raf = requestAnimationFrame(tick);
       else setLive(true);
@@ -84,40 +82,60 @@ export function Timeline() {
 
   const m = MONTHS[i];
   const pct = (i / last) * 100;
+  const ships = m.slugs.map(bySlug).filter((p) => p !== undefined);
 
   return (
     <>
-      <div className="tl-art" aria-hidden="true">
-        {SHOTS.map((s, k) =>
-          s ? (
-            <div
-              key={s.key}
-              className={`tl-shot${k === i ? " on" : ""}${k < i ? " past" : ""}`}
-              style={{ zIndex: k }}
-            >
-              <Image
-                src={s.art.src}
-                alt=""
-                fill
-                sizes="100vw"
-                priority={k === SHOTS.length - 1}
-                style={{
-                  objectFit: s.art.fit === "logo" ? "contain" : "cover",
-                  objectPosition: s.art.position ?? "center",
-                }}
-              />
-            </div>
-          ) : null,
-        )}
-      </div>
-      <div className="tl-scrim" aria-hidden="true" />
-
-      <div className={`tl${live ? " tl-live" : ""}`}>
-        <div className="tl-cap" key={m.key}>
-          <span className="tl-cap-m mono">{m.label}</span>
-          <span className="tl-cap-t">{m.title}</span>
+      <aside className="tl-panel">
+        <div className="tl-panel-art">
+          {SHOTS.map((art, k) =>
+            art ? (
+              <div className={`tl-shot${k === i ? " on" : ""}`} key={MONTHS[k].key}>
+                <Image
+                  src={art.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1040px) 100vw, 460px"
+                  priority={k === SHOTS.length - 1}
+                  style={{
+                    objectFit: art.fit === "logo" ? "contain" : "cover",
+                    objectPosition: art.position ?? "center",
+                    padding: art.fit === "logo" ? "14%" : undefined,
+                  }}
+                />
+              </div>
+            ) : null,
+          )}
+          {/* A month that shipped nothing still gets a picture: its own name, held quietly. */}
+          <div className={`tl-quiet${SHOTS[i] ? "" : " on"}`} aria-hidden="true">
+            {m.short}
+          </div>
         </div>
 
+        <div className="tl-panel-body">
+          <div className="tl-panel-m mono">{m.label}</div>
+          <h2 className="tl-panel-t" key={m.key}>
+            {m.title}
+          </h2>
+          <p className="tl-panel-n" key={`${m.key}-n`}>
+            {m.note}
+          </p>
+          {ships.length > 0 && (
+            <div className="tl-panel-ships">
+              {ships.map((p) => (
+                <Link className="arc-ship" href={`/work/${p!.slug}`} key={p!.slug}>
+                  {p!.name}
+                  <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <div className={`tl${live ? " tl-live" : ""}`}>
         <div
           className="tl-rail"
           ref={railRef}
@@ -165,10 +183,6 @@ export function Timeline() {
 
           <span className="tl-head" style={{ left: `${pct}%` }} />
         </div>
-
-        <p className="tl-note" key={`${m.key}-n`}>
-          {m.note}
-        </p>
       </div>
     </>
   );
