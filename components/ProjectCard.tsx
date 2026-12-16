@@ -9,7 +9,11 @@ import { StatusPill } from "./Indicators";
 
 /**
  * One card carries: its own mark, name, one line, status, where it runs, what it is built with,
- * when it shipped, when it was last pushed, and a way in. The spotlight follows the pointer.
+ * when it shipped, when it was last pushed, and a way in.
+ *
+ * Two things follow the pointer: a spotlight across the whole card, and the artwork itself,
+ * which drifts a few pixels against the cursor. The parallax is small on purpose. It should
+ * read as the picture sitting behind glass, not as a card that wobbles.
  */
 export function ProjectCard({
   p,
@@ -27,14 +31,26 @@ export function ProjectCard({
   const spot = (e: MouseEvent<HTMLElement>) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
-    el.style.setProperty("--sx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--sy", `${e.clientY - r.top}px`);
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    el.style.setProperty("--sx", `${x}px`);
+    el.style.setProperty("--sy", `${y}px`);
+    // Normalised to -1..1 from the middle, for the artwork's drift.
+    el.style.setProperty("--px", `${(x / r.width) * 2 - 1}`);
+    el.style.setProperty("--py", `${(y / r.height) * 2 - 1}`);
+  };
+
+  const rest = (e: MouseEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
   };
 
   return (
     <article
       className={`pcard ${p.status === "live" ? "pcard-live" : ""}`}
       onMouseMove={spot}
+      onMouseLeave={rest}
       data-reveal
       data-reveal-index={index}
     >

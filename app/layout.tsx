@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header, Footer } from "@/components/Chrome";
 import { Reveal } from "@/components/Reveal";
-import { PageTransition, ShipToast } from "@/components/Motion";
+import { PageTransition, ScrollRail, ShipToast } from "@/components/Motion";
 import { getSnapshot } from "@/lib/github";
 import { buildView, WORK_COUNT } from "@/lib/view";
 
@@ -47,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer asOf={view.snapshot.asOf} live={view.snapshot.live} />
+        <ScrollRail />
         <Reveal />
         <ShipToast pushes={view.snapshot.pushes.slice(0, 1)} />
       </body>

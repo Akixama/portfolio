@@ -15,39 +15,6 @@ export const metadata: Metadata = {
     "Who I am, how the year went, what I will and will not claim, and the honest trade-offs in the things on this site.",
 };
 
-const STORY = [
-  {
-    when: "Jun 2026",
-    t: "Rust, from the book",
-    b: "Enums, a guessing game, a tax calculator. Unglamorous, and the reason Anchor made sense a month later rather than a year later.",
-  },
-  {
-    when: "Jul 2026",
-    t: "The first thing on chain",
-    b: "An Anchor tip jar: a shareable link, and SOL arriving in a wallet that was not mine. It is not on this site any more, but it is the point everything after it started from.",
-  },
-  {
-    when: "Aug 2026",
-    t: "Looking at what wallets do",
-    b: "Rugout. Reading a token's holders as behaviour instead of a score, so you can tell a crowd from one person with ten wallets. This is where I stopped building demos.",
-  },
-  {
-    when: "Oct 2026",
-    t: "Work someone depends on",
-    b: "Shelter Rock went live: a church's public site and, behind it, member records and messaging on a schedule. The first project where a mistake would cost somebody something real.",
-  },
-  {
-    when: "Nov 2026",
-    t: "A chain, and a trading desk",
-    b: "Salvo, built from the Gatling paper, down to a block every 10 ms with sealed transactions. Oryn on Elysium, a trading bot and a live token board that people actually ran against.",
-  },
-  {
-    when: "Dec 2026",
-    t: "Proofs, and a product people pay for",
-    b: "Becoming, which sells and delivers a 31-day programme to real customers. Noxxmint. Airbag. And Leanpad, where a Lean 4 proof has to clear before a wallet is asked to sign.",
-  },
-];
-
 const FAQ = [
   {
     q: "What do you actually want to be hired for?",
@@ -128,23 +95,18 @@ export default async function AboutPage() {
                 programs instead of scoring them. It is the hardest thing I have taken on and the
                 one I would most like to be asked about.
               </p>
+              <p className="muted" style={{ fontSize: 14 }}>
+                The month-by-month version of how this went is on the{" "}
+                <Link href="/" className="ulink">
+                  front page
+                </Link>
+                , where you can move through it yourself.
+              </p>
               <p>
                 I also think the interface is the part most onchain work gets wrong, which is why
                 even the proof checker has a page you can read rather than a JSON blob.
               </p>
             </div>
-          </div>
-        </Panel>
-
-        <Panel title="How the year went">
-          <div className="rows" style={{ marginTop: 26 }}>
-            {STORY.map((s, i) => (
-              <div className="row" key={s.when} data-reveal data-reveal-index={i}>
-                <div className="row-n">{s.when}</div>
-                <div className="row-t">{s.t}</div>
-                <div className="row-b">{s.b}</div>
-              </div>
-            ))}
           </div>
         </Panel>
 

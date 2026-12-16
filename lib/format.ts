@@ -34,3 +34,14 @@ export function num(n: number): string {
 export function plural(n: number, one: string, many = one + "s"): string {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+const WORDS = [
+  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+  "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+  "nineteen", "twenty",
+];
+
+/** Small counts read better as words in a headline, and stay correct when the list changes. */
+export function word(n: number) {
+  return WORDS[n] ?? String(n);
+}

@@ -1,32 +1,32 @@
 import Link from "next/link";
 import { getSnapshot } from "@/lib/github";
 import { buildView } from "@/lib/view";
-import { PROJECTS, FEATURED } from "@/lib/projects";
-import { HeroWall } from "@/components/HeroWall";
-import { ShipLog } from "@/components/ShipLog";
+import { PROJECTS, FEATURED, bySlug } from "@/lib/projects";
+import { MONTHS } from "@/lib/story";
+import { Timeline } from "@/components/Timeline";
+import { Lines, Magnetic } from "@/components/Motion";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CountUp } from "@/components/CountUp";
-import { BigNumbers } from "@/components/PageHero";
-import { ago } from "@/lib/format";
+import { ago, word } from "@/lib/format";
 
 export const revalidate = 1800;
 
 const HOW = [
   {
     t: "Start from the thing itself",
-    b: "Before any design, I find the one object a product is actually about: a launch, a liquidation, a 31-day streak. The interface gets built out from that. It is why none of these look like each other.",
+    b: "Before any design I find the one object a product is really about: a launch, a liquidation, a 31-day streak. The interface gets built outward from that. It is why none of these look like each other.",
   },
   {
     t: "Ship narrow, ship whole",
-    b: "A small thing that works end to end beats a big thing that half works. Everything here went out as something a stranger could finish using on the first try, then grew.",
+    b: "A small thing that works end to end beats a big thing that half works. Everything here went out as something a stranger could finish using on the first try, and grew from there.",
   },
   {
     t: "Say the catch out loud",
-    b: "If a thing runs on a machine I turn on, holds keys in your browser, or is still being hardened, that sentence goes on the page. Nobody has ever been annoyed to be told early.",
+    b: "If a thing runs on a machine I turn on, or is still being hardened, that sentence goes on the page. Nobody has ever been annoyed to be told early.",
   },
   {
     t: "Make the numbers checkable",
-    b: "Every figure on this site is read from GitHub, and the footer says when. If it cannot be checked, it does not get to be a number.",
+    b: "Every figure on this site is read from GitHub while the page builds, and the footer says when. If it cannot be checked, it does not get to be a number.",
   },
   {
     t: "Leave it running",
@@ -36,24 +36,24 @@ const HOW = [
 
 const STACK = [
   {
-    group: "Front of the product",
+    group: "What people touch",
     items: ["TypeScript", "React", "Next.js", "Tailwind", "Canvas"],
-    note: "Where people actually touch the thing. Most of my hours go here.",
+    note: "Most of my hours go here, because this is the part that decides whether anyone comes back.",
   },
   {
-    group: "Behind it",
+    group: "What holds it up",
     items: ["Node.js", "Supabase", "Postgres", "Drizzle", "Cloudflare"],
     note: "Data that survives a refresh, and jobs that run whether or not anyone is watching.",
   },
   {
-    group: "On chain",
+    group: "When value has to move",
     items: ["Rust", "Anchor", "Solana", "Solidity", "Viem"],
-    note: "Reached for when a product needs to move value or settle something, not by default.",
+    note: "Reached for when a product genuinely needs to settle something, never by default.",
   },
   {
-    group: "Where it gets strict",
+    group: "When a score is not enough",
     items: ["Lean 4", "sBPF", "Proofs"],
-    note: "Formal verification for the parts where a risk score is not good enough.",
+    note: "Formal verification, for the parts where being fairly sure is not the same as knowing.",
   },
 ];
 
@@ -63,55 +63,104 @@ export default async function Home() {
 
   const total = PROJECTS.length;
   const live = PROJECTS.filter((p) => p.status === "live").length;
+  const clients = PROJECTS.filter((p) => p.kind === "client").length;
 
   return (
     <>
       <section className="hero">
-        <HeroWall />
         <div className="wrap hero-in">
-          <span className="eyebrow">Alli Anjolaoluwa</span>
+          <span className="eyebrow">Alli Anjolaoluwa, and everyone calls me Aki</span>
 
-          <h1 className="display">
-            I build things,
-            <br />
-            then I ship them.
-          </h1>
+          <Lines lines={["June, the Rust book.", `December, ${word(total)} products.`]} />
 
           <p className="hero-sub">
-            {total} products behind this page. {live} of them are live right now, and you can open
-            every one. Web apps people pay for, and onchain tools on Solana and Elysium.
+            I build the part people touch and everything underneath it, then I ship it. Paid
+            client work accounts for {word(clients)} of the things on this page, and {word(live)}{" "}
+            of them are open right now, so you can go and use every one.
           </p>
 
           <div className="hero-actions">
-            <Link href="/work" className="btn btn-accent btn-xl">
-              See the work
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
-            <Link href="/contact" className="btn btn-quiet btn-xl">
-              Get in touch
-            </Link>
+            <Magnetic strength={0.34}>
+              <Link href="/work" className="btn btn-accent btn-xl">
+                See the work
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            </Magnetic>
+            <Magnetic strength={0.22}>
+              <Link href="/contact" className="btn btn-quiet btn-xl">
+                Get in touch
+              </Link>
+            </Magnetic>
           </div>
 
-          <div className="hero-numbers">
-            <div>
-              <div className="hn-v">
-                <CountUp to={snapshot.publicRepos} />
-              </div>
-              <div className="hn-l">public repos on GitHub</div>
-            </div>
-            <div>
-              <div className="hn-v">
-                <CountUp to={snapshot.recentCommits} />
-              </div>
-              <div className="hn-l">commits in the last 90 days</div>
-            </div>
-            <div>
-              <div className="hn-v">{snapshot.lastPush ? ago(snapshot.lastPush) : "recently"}</div>
-              <div className="hn-l">since the last push</div>
-            </div>
+          <Timeline />
+        </div>
+      </section>
+
+      <section className="wrap band">
+        <div className="band-head">
+          <div>
+            <span className="eyebrow">How it went</span>
+            <h2 className="h2xl">Six months, month by month.</h2>
           </div>
+          <p className="band-side">
+            Three of these months shipped nothing at all. They are still on here, because they are
+            the reason the others could.
+          </p>
+        </div>
+
+        <ol className="arc">
+          {MONTHS.map((m, i) => (
+            <li className="arc-row" key={m.key} data-reveal data-reveal-index={i}>
+              <div className="arc-m mono">{m.short}</div>
+              <div className="arc-body">
+                <h3 className="arc-t">{m.title}</h3>
+                <p className="arc-n">{m.note}</p>
+                {m.slugs.length > 0 && (
+                  <div className="arc-ships">
+                    {m.slugs.map((s) => {
+                      const p = bySlug(s);
+                      if (!p) return null;
+                      return (
+                        <Link className="arc-ship" href={`/work/${p.slug}`} key={s}>
+                          {p.name}
+                          <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                            <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="arc-proof" data-reveal>
+          <div>
+            <div className="hn-v">
+              <CountUp to={snapshot.publicRepos} />
+            </div>
+            <div className="hn-l">public repos on GitHub</div>
+          </div>
+          <div>
+            <div className="hn-v">
+              <CountUp to={snapshot.recentCommits} />
+            </div>
+            <div className="hn-l">commits in the last 90 days</div>
+          </div>
+          <div>
+            <div className="hn-v">{snapshot.lastPush ? ago(snapshot.lastPush) : "recently"}</div>
+            <div className="hn-l">since the last push</div>
+          </div>
+          <p className="arc-proof-note">
+            {snapshot.live
+              ? "Read from GitHub while this page was built, and refreshed every half hour. The footer says exactly when."
+              : "GitHub did not answer when this page was built, so these are a dated snapshot rather than a guess."}
+          </p>
         </div>
       </section>
 
@@ -144,27 +193,6 @@ export default async function Home() {
       <section className="wrap band">
         <div className="band-head">
           <div>
-            <span className="eyebrow">Ship log</span>
-            <h2 className="h2xl">Watch it ship.</h2>
-          </div>
-          <Link href="/log" className="link-arrow">
-            Full history
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
-        </div>
-        <ShipLog pushes={snapshot.pushes} />
-        <div className="panel-note">
-          {snapshot.live
-            ? "Read from the GitHub event feed, newest first. Each card carries its own timestamp, so nothing here is replayed as if it just happened."
-            : "GitHub did not answer when this page was built, so the strip is empty rather than filled with something invented."}
-        </div>
-      </section>
-
-      <section className="wrap band">
-        <div className="band-head">
-          <div>
             <span className="eyebrow">How I work</span>
             <h2 className="h2xl">Five rules, kept.</h2>
           </div>
@@ -183,8 +211,8 @@ export default async function Home() {
       <section className="wrap band">
         <div className="band-head">
           <div>
-            <span className="eyebrow">Stack</span>
-            <h2 className="h2xl">What it is built with.</h2>
+            <span className="eyebrow">Tools</span>
+            <h2 className="h2xl">What it gets built with.</h2>
           </div>
         </div>
         <div className="open-grid" style={{ marginTop: 34 }}>
@@ -204,46 +232,33 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap band" style={{ paddingBottom: 40 }}>
-        <div className="band-head">
-          <div>
-            <span className="eyebrow">Working together</span>
-            <h2 className="h2xl">Have something to build?</h2>
-          </div>
-        </div>
-        <div className="open-grid" style={{ marginTop: 30 }}>
-          <div>
-            <p>
-              I take on product work end to end, and I am happy to be the person who ships the
-              first version. Two of the things on this site are client work: one sells a paid
-              programme to Nigerian customers, the other runs a church&apos;s member records and
-              its scheduled messaging.
-            </p>
-            <p>
-              If you want to see how I write code rather than how I write about it, most of it is
-              public on GitHub, including the half-finished parts.
-            </p>
-            <div style={{ display: "flex", gap: 12, marginTop: 24, flexWrap: "wrap" }}>
-              <Link href="/contact" className="btn btn-accent btn-lg">
+      <section className="wrap band band-end">
+        <div className="cta" data-reveal>
+          <span className="eyebrow">Working together</span>
+          <h2 className="h2xl">Have something that needs building?</h2>
+          <p>
+            I take product work end to end, and I am happy to be the person who ships the first
+            version. One of the things here sells a paid programme to Nigerian customers; another
+            runs a church&apos;s member records and its scheduled messaging. If you would rather
+            judge the code than read about it, nearly all of it is public, half-finished parts
+            included.
+          </p>
+          <div className="cta-actions">
+            <Magnetic strength={0.34}>
+              <Link href="/contact" className="btn btn-accent btn-xl">
                 Start a conversation
               </Link>
-              <a href="https://github.com/Akixama" target="_blank" rel="noopener" className="btn btn-lg">
+            </Magnetic>
+            <Magnetic strength={0.22}>
+              <a
+                href="https://github.com/Akixama"
+                target="_blank"
+                rel="noopener"
+                className="btn btn-quiet btn-xl"
+              >
                 Read the code
               </a>
-            </div>
-          </div>
-          <div>
-            <BigNumbers
-              items={[
-                { v: <CountUp to={live} />, label: "live right now" },
-                { v: <CountUp to={PROJECTS.filter((p) => p.url).length} />, label: "you can open today" },
-                { v: <CountUp to={PROJECTS.filter((p) => p.repo).length} />, label: "with public code" },
-              ]}
-            />
-            <p style={{ marginTop: 26, color: "var(--text-2)", fontSize: 15, lineHeight: 1.65 }}>
-              The client projects have private repos, which is why those counts differ. Everything
-              else here can be read line by line.
-            </p>
+            </Magnetic>
           </div>
         </div>
       </section>
