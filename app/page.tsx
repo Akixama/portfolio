@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getSnapshot } from "@/lib/github";
 import { buildView } from "@/lib/view";
-import { PROJECTS, FEATURED, bySlug } from "@/lib/projects";
-import { MONTHS } from "@/lib/story";
+import { PROJECTS, FEATURED } from "@/lib/projects";
 import { Timeline } from "@/components/Timeline";
+import { Chapters } from "@/components/Chapters";
 import { Lines, Magnetic } from "@/components/Motion";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CountUp } from "@/components/CountUp";
@@ -101,7 +101,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap band">
+      <section className="wrap band band-into-stage">
         <div className="band-head">
           <div>
             <span className="eyebrow">How it went</span>
@@ -113,34 +113,11 @@ export default async function Home() {
           </p>
         </div>
 
-        <ol className="arc">
-          {MONTHS.map((m, i) => (
-            <li className="arc-row" key={m.key} data-reveal data-reveal-index={i}>
-              <div className="arc-m mono">{m.short}</div>
-              <div className="arc-body">
-                <h3 className="arc-t">{m.title}</h3>
-                <p className="arc-n">{m.note}</p>
-                {m.slugs.length > 0 && (
-                  <div className="arc-ships">
-                    {m.slugs.map((s) => {
-                      const p = bySlug(s);
-                      if (!p) return null;
-                      return (
-                        <Link className="arc-ship" href={`/work/${p.slug}`} key={s}>
-                          {p.name}
-                          <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                            <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+      </section>
 
+      <Chapters />
+
+      <section className="wrap band band-after-stage">
         <div className="arc-proof" data-reveal>
           <div>
             <div className="hn-v">

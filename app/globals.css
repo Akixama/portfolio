@@ -634,6 +634,171 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 .hn-u { font-size: 0.42em; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
 .hn-l { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
+
+/* ============================================================================
+   Chapters: the six months at full size.
+
+   Seven screens of scroll driving one pinned stage. The chapters are stacked on
+   top of each other and cross-fade; the month's name is set enormous behind the
+   words, and the axis at the foot fills as you go. Scroll does not move the page
+   past this, it moves you through it.
+   ========================================================================== */
+
+.chapters { position: relative; background: var(--ink); }
+
+/* The band that introduces the stage closes right against it, and the proof numbers below
+   open right out of it, so the pinned stretch reads as one move rather than three sections. */
+.band-into-stage { padding-bottom: clamp(28px, 4vh, 44px); }
+.band-after-stage { padding-top: clamp(44px, 7vh, 80px); }
+
+.ch-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+
+.ch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* The first chapter is painted before the scrubber's first frame, so the stage is
+   never briefly blank. Once it runs, inline styles take over. */
+.ch:first-of-type { opacity: 1; }
+
+.ch-art { position: absolute; inset: 0; opacity: 0.2; will-change: transform; }
+
+.ch-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 30% 50%, rgba(11, 11, 12, 0.72), transparent 70%),
+    linear-gradient(to right, var(--ink) 2%, rgba(11, 11, 12, 0.3) 60%, var(--ink));
+}
+
+/* Hard right and bleeding off the edge, so it never sits under the headline. */
+.ch-big {
+  position: absolute;
+  right: -3vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 21vw;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  color: rgba(244, 242, 237, 0.07);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ch-in { position: relative; max-width: 1440px; }
+.ch-m { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+.ch-t {
+  font-size: clamp(36px, 5.2vw, 92px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 18px 0 0;
+  max-width: 15ch;
+}
+
+.ch-n {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.62;
+  color: var(--text-2);
+}
+
+.ch-ships { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+.ch-ships .arc-ship { font-size: 14px; padding: 7px 14px; }
+
+.ch-none {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---------- the axis at the foot of the stage ---------- */
+
+.ch-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(26px, 5vh, 54px);
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.ch-count { font-size: 12px; letter-spacing: 0.16em; color: var(--muted); }
+.ch-count span { color: var(--text); }
+
+.ch-rail { position: relative; height: 40px; margin: 0 26px; }
+.ch-line, .ch-fill { position: absolute; top: 9px; height: 1px; left: 0; }
+.ch-line { right: 0; background: var(--line-strong); }
+.ch-fill { background: var(--text); width: 0; }
+
+.ch-node {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+
+.ch-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--raised-2);
+  border: 1px solid var(--line-strong);
+  transition: background 260ms var(--ease), border-color 260ms var(--ease);
+}
+
+.ch-node.done .ch-dot { background: var(--text); border-color: var(--text); }
+.ch-mm { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); transition: color 260ms var(--ease); }
+.ch-node.done .ch-mm { color: var(--text-2); }
+
+.ch-head {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 1px;
+  height: 15px;
+  background: var(--text);
+  transform: translateX(-50%);
+  box-shadow: 0 0 14px rgba(244, 242, 237, 0.6);
+}
+
+@media (max-width: 1040px) {
+  .ch-big { font-size: 30vw; right: -6vw; opacity: 0.7; }
+  .ch-t { max-width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .ch-rail { margin: 0 20px; }
+  .ch-mm { font-size: 9px; letter-spacing: 0.05em; }
+  .ch-n { margin-top: 16px; }
+  .ch-ships { margin-top: 20px; }
+}
+
 /* ---------- page hero: no canvas, one hairline and a lot of air ---------- */
 
 .page-hero {
@@ -1318,6 +1483,13 @@ select.input { font-family: var(--font); cursor: pointer; }
   .line-in { transform: none !important; }
   .tl-fill, .tl-head, .tl-shot, .tl-dot, .tl-quiet { transition: none !important; }
   .mag { transform: none !important; transition: none !important; }
+  /* The stage is never scrubbed, so it un-pins into seven readable blocks instead. */
+  .chapters { height: auto !important; }
+  .ch-stage { position: static; height: auto; display: block; }
+  .ch { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; padding: 56px 0; border-top: 1px solid var(--line); }
+  .ch-art, .ch-big { display: none; }
+  .ch-foot { position: static; margin-top: 40px; }
+  .ch-dot, .ch-mm { transition: none !important; }
   .rail { transition: none !important; }
   .pcard-art .art { transform: none !important; transition: none !important; }
 }
