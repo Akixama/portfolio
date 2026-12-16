@@ -25,8 +25,12 @@ import { bySlug } from "@/lib/projects";
 const N = MONTHS.length;
 
 /** Fully opaque while within HOLD of its slot, gone past FADE. */
-const HOLD = 0.38;
-const FADE = 0.62;
+const HOLD = 0.40;
+const FADE = 0.60;
+
+/** Screens of scroll per chapter. One screen each read as a flicker; this gives each month
+ *  a long rest and spends the swap itself over a short stretch. */
+const PER = 165;
 
 /** How far a chapter travels across its slot. Wide enough that at the halfway point, where
  *  both neighbours sit at half opacity, the outgoing headline has cleared the incoming one. */
@@ -74,7 +78,8 @@ export function Chapters() {
         el.style.visibility = a <= 0.004 ? "hidden" : "visible";
         el.style.transform = `translate3d(0, ${(-d * DRIFT).toFixed(1)}px, 0)`;
         const art = artRefs.current[k];
-        if (art) art.style.transform = `scale(${(1.16 - Math.min(1, ad) * 0.12).toFixed(3)})`;
+        // Written as a custom property the image reads, so the clipping frame stays put.
+        if (art) art.style.setProperty("--s", (1.08 - Math.min(1, ad) * 0.08).toFixed(3));
         const node = nodeRefs.current[k];
         if (node) node.classList.toggle("done", k <= now);
       }
@@ -100,14 +105,11 @@ export function Chapters() {
   }, []);
 
   return (
-    <div className="chapters" ref={wrapRef} style={{ height: `${N * 100}vh` }}>
+    <div className="chapters" ref={wrapRef} style={{ height: `${N * PER}vh` }}>
       <div className="ch-stage">
         {MONTHS.map((m, k) => {
-          // Plated art is a logo sitting on its own opaque pale card. Blown up behind a
-          // chapter that reads as a grey rectangle with hard edges, so those months go
-          // without a backdrop and let the month's name carry the screen instead.
-          const art = m.slugs.map(bySlug).find((x) => x?.art && !x.art.plate)?.art;
           const ships = m.slugs.map(bySlug).filter((x) => x !== undefined);
+          const shot = m.shot;
 
           return (
             <div
@@ -117,37 +119,20 @@ export function Chapters() {
                 chRefs.current[k] = e;
               }}
             >
-              {art && (
-                <div
-                  className="ch-art"
-                  ref={(e) => {
-                    artRefs.current[k] = e;
-                  }}
-                >
-                  <Image
-                    src={art.src}
-                    alt=""
-                    fill
-                    sizes="100vw"
-                    style={{
-                      objectFit: art.fit === "logo" ? "contain" : "cover",
-                      objectPosition: art.position ?? "center",
-                      padding: art.fit === "logo" ? "16%" : undefined,
-                    }}
-                  />
-                </div>
-              )}
-
-              <span className="ch-big" aria-hidden="true">
-                {BIG[k]}
-              </span>
-
-              <div className="wrap ch-in">
+              <div className="ch-in">
                 <span className="ch-m mono">{m.label}</span>
                 <h3 className="ch-t">{m.title}</h3>
                 <p className="ch-n">{m.note}</p>
 
-                {ships.length > 0 ? (
+                <div className="ch-stack">
+                  {m.stack.map((t) => (
+                    <span className="ch-tool mono" key={t}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {ships.length > 0 && (
                   <div className="ch-ships">
                     {ships.map((p) => (
                       <Link className="arc-ship" href={`/work/${p!.slug}`} key={p!.slug}>
@@ -158,9 +143,29 @@ export function Chapters() {
                       </Link>
                     ))}
                   </div>
-                ) : (
-                  <span className="ch-none mono">Shipped nothing</span>
                 )}
+              </div>
+
+              <div className="ch-shot">
+                <div
+                  className={`ch-frame${shot.plate ? " plated" : ""}`}
+                  ref={(e) => {
+                    artRefs.current[k] = e;
+                  }}
+                >
+                  <Image
+                    src={shot.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1040px) 90vw, 46vw"
+                    priority={k === 0}
+                    style={{
+                      objectFit: shot.fit === "cover" ? "cover" : "contain",
+                      objectPosition: shot.position ?? "center",
+                      padding: shot.fit === "cover" ? undefined : shot.plate ? "9%" : "6%",
+                    }}
+                  />
+                </div>
               </div>
             </div>
           );

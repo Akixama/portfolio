@@ -21,6 +21,14 @@ export type Month = {
   title: string;
   /** Two sentences at most. */
   note: string;
+  /** What that month was built with. Three or four, no more. */
+  stack: string[];
+  /**
+   * The picture for that month. Months that shipped something borrow their work's own
+   * artwork; the months that shipped nothing get a drawing of what the month actually was,
+   * because a month with no picture is a month that reads as filler.
+   */
+  shot: { src: string; fit: "cover" | "logo" | "draw"; position?: string; plate?: boolean };
   slugs: string[];
 };
 
@@ -31,6 +39,8 @@ export const MONTHS: Month[] = [
     label: "June 2026",
     title: "Reading the Rust book",
     note: "Enums, a guessing game, a tax calculator. Nothing anyone would want to use, and the reason everything after it was possible.",
+    stack: ["Rust", "Cargo"],
+    shot: { src: "/months/jun.svg", fit: "draw" },
     slugs: [],
   },
   {
@@ -39,6 +49,8 @@ export const MONTHS: Month[] = [
     label: "July 2026",
     title: "Money moved, for the first time",
     note: "An Anchor tip jar: a link to share, and SOL landing in a wallet that was not mine. It is not on this site, but it is where the rest of it starts.",
+    stack: ["Rust", "Anchor", "Solana"],
+    shot: { src: "/months/jul.svg", fit: "draw" },
     slugs: [],
   },
   {
@@ -47,6 +59,8 @@ export const MONTHS: Month[] = [
     label: "August 2026",
     title: "Reading behaviour, not scores",
     note: "Rugout looks at a token's holders as a pattern of behaviour, so you can tell a real crowd from one person running ten wallets. The first thing I built that answered a question nobody else was answering.",
+    stack: ["TypeScript", "Next.js", "Solana"],
+    shot: { src: "/projects/rugout.svg", fit: "logo" },
     slugs: ["rugout"],
   },
   {
@@ -55,6 +69,8 @@ export const MONTHS: Month[] = [
     label: "September 2026",
     title: "Learning the unglamorous half",
     note: "Auth, records, scheduled jobs, the things that have to survive a refresh and a power cut. No launches. This is the month that made October possible.",
+    stack: ["Node.js", "Postgres", "Supabase"],
+    shot: { src: "/months/sep.svg", fit: "draw" },
     slugs: [],
   },
   {
@@ -63,6 +79,8 @@ export const MONTHS: Month[] = [
     label: "October 2026",
     title: "Work somebody depends on",
     note: "Shelter Rock went live: a church's public site, its member records and its Sunday messaging. The first project where my mistake would cost someone else their morning.",
+    stack: ["TypeScript", "Next.js", "Supabase"],
+    shot: { src: "/projects/shelter-rock.png", fit: "logo", plate: true },
     slugs: ["shelter-rock"],
   },
   {
@@ -71,6 +89,8 @@ export const MONTHS: Month[] = [
     label: "November 2026",
     title: "Building the hard thing on purpose",
     note: "Salvo, a chain with a block every ten milliseconds, built from the Gatling paper. Oryn, a trading bot people ran against a live market.",
+    stack: ["Rust", "sBPF", "TypeScript"],
+    shot: { src: "/projects/salvo.svg", fit: "logo" },
     slugs: ["salvo", "oryn"],
   },
   {
@@ -79,6 +99,8 @@ export const MONTHS: Month[] = [
     label: "December 2026",
     title: "Paying customers, and proofs",
     note: "Becoming sells and delivers a 31-day programme to real people with real cards. Leanpad has Lean 4 discharge a proof before a wallet is ever asked to sign.",
+    stack: ["TypeScript", "Next.js", "Lean 4", "Solana"],
+    shot: { src: "/projects/becoming.png", fit: "cover", position: "center 30%" },
     slugs: ["becoming", "leanpad", "noxxmint", "onchain-wrapped", "airbag"],
   },
 ];

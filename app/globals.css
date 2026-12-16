@@ -656,15 +656,17 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
   top: 0;
   height: 100vh;
   overflow: hidden;
-  display: grid;
-  align-items: center;
 }
 
+/* Words on the left, the month's picture on the right, bleeding off the edge. The text block
+   starts where the site's 1440 wrap starts, so the slide lines up with every other section. */
 .ch {
   position: absolute;
   inset: 0;
   display: grid;
-  align-content: center;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 44vw, 780px);
+  align-items: center;
+  column-gap: clamp(28px, 4vw, 72px);
   opacity: 0;
   will-change: opacity, transform;
 }
@@ -673,64 +675,60 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
    never briefly blank. Once it runs, inline styles take over. */
 .ch:first-of-type { opacity: 1; }
 
-.ch-art { position: absolute; inset: 0; opacity: 0.2; will-change: transform; }
-
-.ch-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(90% 70% at 30% 50%, rgba(11, 11, 12, 0.72), transparent 70%),
-    linear-gradient(to right, var(--ink) 2%, rgba(11, 11, 12, 0.3) 60%, var(--ink));
+.ch-in {
+  min-width: 0;
+  padding-left: max(32px, calc((100vw - 1440px) / 2));
 }
 
-/* Hard right and bleeding off the edge, so it never sits under the headline. */
-.ch-big {
-  position: absolute;
-  right: -3vw;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 21vw;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  color: rgba(244, 242, 237, 0.07);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
-.ch-in { position: relative; max-width: 1440px; }
 .ch-m { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
 .ch-t {
-  font-size: clamp(36px, 5.2vw, 92px);
-  line-height: 1.02;
+  font-size: clamp(32px, 4vw, 68px);
+  line-height: 1.04;
   font-weight: 600;
   letter-spacing: -0.035em;
-  margin: 18px 0 0;
-  max-width: 15ch;
+  margin: 16px 0 0;
 }
 
 .ch-n {
-  margin: 22px 0 0;
-  max-width: 54ch;
-  font-size: clamp(15px, 1.25vw, 19px);
+  margin: 20px 0 0;
+  max-width: 48ch;
+  font-size: clamp(15px, 1.1vw, 18px);
   line-height: 1.62;
   color: var(--text-2);
 }
 
-.ch-ships { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+.ch-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 26px; }
+
+.ch-tool {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.ch-ships { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
 .ch-ships .arc-ship { font-size: 14px; padding: 7px 14px; }
 
-.ch-none {
-  display: inline-block;
-  margin-top: 28px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--faint);
+/* ---------- the month's picture ---------- */
+
+/* The picture stops at the same gutter the text starts from, rather than bleeding off the
+   right edge: a drawing or a wordmark that runs off the screen is just clipped, not dramatic. */
+.ch-shot {
+  height: min(66vh, 620px);
+  min-width: 0;
+  padding-right: max(32px, calc((100vw - 1440px) / 2));
 }
+
+/* The drift scale lives on the image and the frame clips it, so growing artwork can never
+   push past the gutter. */
+.ch-frame { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: var(--r-m); }
+.ch-frame img { transform: scale(var(--s, 1)); will-change: transform; }
+
+.ch-frame.plated { background: #f6f4ef; border-radius: var(--r-l); }
 
 /* ---------- the axis at the foot of the stage ---------- */
 
@@ -788,15 +786,30 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 }
 
 @media (max-width: 1040px) {
-  .ch-big { font-size: 30vw; right: -6vw; opacity: 0.7; }
-  .ch-t { max-width: 100%; }
+  .ch {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: clamp(16px, 3vh, 32px);
+    /* The picture leads here, so it needs to clear the header rather than slide under it. */
+    padding-top: 62px;
+  }
+
+  .ch-in { padding-left: 32px; padding-right: 32px; order: 2; }
+  /* The picture leads on a narrow screen, where there is no room beside the words. */
+  .ch-shot { order: 1; height: min(30vh, 260px); }
+  .ch-frame { mask-image: none; }
+  .ch-frame.plated { inset: 0 18%; }
+  .ch-t { font-size: clamp(30px, 7vw, 44px); }
+  .ch-n { font-size: 15px; margin-top: 14px; }
+  .ch-stack { margin-top: 18px; }
+  .ch-ships { margin-top: 12px; }
 }
 
 @media (max-width: 760px) {
+  .ch-in { padding-left: 16px; padding-right: 16px; }
   .ch-rail { margin: 0 20px; }
   .ch-mm { font-size: 9px; letter-spacing: 0.05em; }
-  .ch-n { margin-top: 16px; }
-  .ch-ships { margin-top: 20px; }
+  .ch-n { -webkit-line-clamp: 4; }
 }
 
 /* ---------- page hero: no canvas, one hairline and a lot of air ---------- */
@@ -1486,8 +1499,9 @@ select.input { font-family: var(--font); cursor: pointer; }
   /* The stage is never scrubbed, so it un-pins into seven readable blocks instead. */
   .chapters { height: auto !important; }
   .ch-stage { position: static; height: auto; display: block; }
-  .ch { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; padding: 56px 0; border-top: 1px solid var(--line); }
-  .ch-art, .ch-big { display: none; }
+  .ch { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; padding: 48px 0; border-top: 1px solid var(--line); }
+  .ch-shot { height: 220px; }
+  .ch-frame { transform: none !important; }
   .ch-foot { position: static; margin-top: 40px; }
   .ch-dot, .ch-mm { transition: none !important; }
   .rail { transition: none !important; }
