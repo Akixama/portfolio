@@ -372,6 +372,18 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
   overflow: hidden;
 }
 
+/* Tall poster art can only ever be cropped in a 16:9 frame, so the bottom edge is faded into
+   the card. The cut then reads as deliberate rather than as a line of text sliced in half. */
+.tl-panel-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(to bottom, transparent, var(--card));
+  pointer-events: none;
+  z-index: 2;
+}
+
 .tl-shot {
   position: absolute;
   inset: 0;
