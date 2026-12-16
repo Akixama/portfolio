@@ -103,7 +103,10 @@ export function Chapters() {
     <div className="chapters" ref={wrapRef} style={{ height: `${N * 100}vh` }}>
       <div className="ch-stage">
         {MONTHS.map((m, k) => {
-          const art = m.slugs.map(bySlug).find((x) => x?.art)?.art;
+          // Plated art is a logo sitting on its own opaque pale card. Blown up behind a
+          // chapter that reads as a grey rectangle with hard edges, so those months go
+          // without a backdrop and let the month's name carry the screen instead.
+          const art = m.slugs.map(bySlug).find((x) => x?.art && !x.art.plate)?.art;
           const ships = m.slugs.map(bySlug).filter((x) => x !== undefined);
 
           return (
