@@ -110,9 +110,13 @@ export function ScrollRail() {
 }
 
 /**
- * Pulls gently toward the pointer while it is near, and springs back when it leaves. Used on
- * the few things worth pressing, never on a whole card: the point is that the important
- * button feels like it wants to be clicked.
+ * Pulls gently toward the pointer, and springs back when it leaves.
+ *
+ * It only engages once the pointer is inside the element's own box plus a hair, and the pull
+ * is capped at a few pixels. Both of those matter: a generous reach means two buttons sitting
+ * side by side each lean toward a pointer between them and collide, which is exactly what the
+ * first version did. With this margin only the button actually under the pointer can move, and
+ * never further than the gap beside it.
  */
 export function Magnetic({
   children,
@@ -132,20 +136,31 @@ export function Magnetic({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover)").matches) return;
 
+    const MARGIN = 10; // how far outside its own edge the pointer still counts
+    const CAP = 8; // the most it will ever travel, in px
+
     let raf = 0;
     const move = (e: PointerEvent) => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
         const r = el.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
-        const reach = Math.max(r.width, r.height) * 0.9 + 40;
-        const d = Math.hypot(dx, dy);
-        if (d > reach) setOff([0, 0]);
-        else setOff([dx * strength, dy * strength]);
+
+        const inside =
+          e.clientX >= r.left - MARGIN &&
+          e.clientX <= r.right + MARGIN &&
+          e.clientY >= r.top - MARGIN &&
+          e.clientY <= r.bottom + MARGIN;
+
+        if (!inside) {
+          setOff(([x, y]) => (x === 0 && y === 0 ? [x, y] : [0, 0]));
+          return;
+        }
+
+        const dx = (e.clientX - (r.left + r.width / 2)) * strength;
+        const dy = (e.clientY - (r.top + r.height / 2)) * strength;
+        const clamp = (v: number) => Math.max(-CAP, Math.min(CAP, v));
+        setOff([clamp(dx), clamp(dy)]);
       });
     };
     const leave = () => setOff([0, 0]);

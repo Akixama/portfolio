@@ -479,7 +479,7 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 .hero-in > :not(.tl-art):not(.tl-scrim) { position: relative; z-index: 1; }
 .tl-art, .tl-scrim { z-index: 0; }
 
-.hero-actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
+.hero-actions { display: flex; gap: 18px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
 
 /* ---------- the arc: six months as rows ---------- */
 
@@ -553,7 +553,7 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
 
 .cta p { max-width: 62ch; margin: 0 auto; color: var(--text-2); }
 .cta .h2xl { margin-top: 12px; }
-.cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.cta-actions { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
 
 /* The artwork drifts against the cursor, a few pixels, behind the card's own frame. */
 .pcard-art { --px: 0; --py: 0; }
@@ -585,7 +585,7 @@ a.chip:hover { color: var(--text); border-color: var(--line-strong); }
   pointer-events: none;
 }
 
-.mag { display: inline-flex; transition: transform 420ms var(--ease); will-change: transform; }
+.mag { display: inline-flex; transition: transform 340ms var(--ease); will-change: transform; }
 
 /* Lines of a headline, each rising out from behind the one above it. */
 .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
