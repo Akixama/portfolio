@@ -1,6 +1,6 @@
 # Portfolio
 
-The site at [aki-portfolio-one.vercel.app](https://aki-portfolio-one.vercel.app).
+The site at [aki-portfolio-kappa.vercel.app](https://aki-portfolio-kappa.vercel.app).
 
 Nine products, most of them live. Near-black ground, bone type, and no accent colour of its own:
 the only colour on the page comes from each project's own artwork.

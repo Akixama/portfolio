@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aki-portfolio-one.vercel.app"),
+  metadataBase: new URL("https://aki-portfolio-kappa.vercel.app"),
   title: {
     default: "Aki, full stack and onchain",
     template: "%s · Aki",
