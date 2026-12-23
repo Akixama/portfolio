@@ -10,7 +10,7 @@ export function ago(iso: string, now = Date.now()): string {
   if (h < 24) return `${h}h ago`;
   const d = Math.round(h / 24);
   if (d < 30) return `${d}d ago`;
-  return new Date(t).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  return new Date(t).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 /** "2026-11" -> "Nov 2026". */
@@ -20,6 +20,7 @@ export function monthLabel(ym: string): string {
   return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-GB", {
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 

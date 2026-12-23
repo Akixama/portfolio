@@ -81,7 +81,7 @@ export function ShipLogRows({ pushes }: { pushes: Push[] }) {
   for (const p of pushes) {
     const d = new Date(p.at);
     const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
-    const label = d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const label = d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
     const last = months[months.length - 1];
     if (last && last.key === key) last.items.push(p);
     else months.push({ key, label, items: [p] });

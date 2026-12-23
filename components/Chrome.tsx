@@ -69,7 +69,10 @@ export function Footer({ asOf, live }: { asOf: string; live: boolean }) {
               year: "numeric",
               hour: "2-digit",
               minute: "2-digit",
-            })}
+              // Fixed, so the server and the browser print the same words.
+              timeZone: "UTC",
+            })}{" "}
+            UTC
           </div>
         </div>
         <div className="footer-links">
