@@ -3,8 +3,8 @@ import Link from "next/link";
 import { getSnapshot } from "@/lib/github";
 import { buildView } from "@/lib/view";
 import { PROJECTS } from "@/lib/projects";
-import { PageHero, BigNumbers, Panel } from "@/components/PageHero";
-import { CountUp } from "@/components/CountUp";
+import { PageHero, Panel } from "@/components/PageHero";
+import { Chapters } from "@/components/Chapters";
 import { Indicator, Dash } from "@/components/Indicators";
 
 export const revalidate = 1800;
@@ -47,7 +47,6 @@ export default async function AboutPage() {
   buildView(snapshot);
 
   const chains = new Set(PROJECTS.map((p) => p.chain).filter(Boolean));
-  const live = PROJECTS.filter((p) => p.status === "live").length;
 
   return (
     <>
@@ -55,15 +54,6 @@ export default async function AboutPage() {
         eyebrow="About"
         title="Six months, nine products."
         sub="I started this year reading the Rust book. I am ending it with a chain that does a block every 10 ms, a proof checker standing between a quote and a wallet, and a product taking card payments from real customers."
-        aside={
-          <BigNumbers
-            items={[
-              { v: <CountUp to={PROJECTS.length} />, label: "products" },
-              { v: <CountUp to={live} />, label: "live" },
-              { v: <CountUp to={snapshot.publicRepos} />, label: "public repos" },
-            ]}
-          />
-        }
       >
         <Link href="/work" className="btn btn-accent btn-lg">
           See the work
@@ -72,6 +62,8 @@ export default async function AboutPage() {
           Get in touch
         </Link>
       </PageHero>
+
+      <Chapters />
 
       <div className="wrap page-body">
         <Panel title="Who you would be working with">
@@ -94,13 +86,6 @@ export default async function AboutPage() {
                 The newest thread is formal verification: using Lean 4 to prove things about Solana
                 programs instead of scoring them. It is the hardest thing I have taken on and the
                 one I would most like to be asked about.
-              </p>
-              <p className="muted" style={{ fontSize: 14 }}>
-                The month-by-month version of how this went is on the{" "}
-                <Link href="/" className="ulink">
-                  front page
-                </Link>
-                , where you can move through it yourself.
               </p>
               <p>
                 I also think the interface is the part most onchain work gets wrong, which is why
@@ -132,7 +117,7 @@ export default async function AboutPage() {
             <div className="tick">
               <Indicator status="beta" />
               <span>
-                Beta means beta. Noxxmint, Oryn and Leanpad are open, and each one says on its own
+                Beta means beta. Noxxmint, Oryn, Leanpad and Airbag are open, and each one says on its own
                 page which part is still being hardened.
               </span>
             </div>

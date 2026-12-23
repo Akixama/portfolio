@@ -46,9 +46,7 @@ export function ProjectArt({
 
       {p.art?.fit === "logo" && (
         <>
-          <span className="art-mark">
-            <ProjectMark slug={p.slug} label={p.name} h={height} />
-          </span>
+          <span className="art-mark" style={{ background: p.color }} />
           <span className={`art-logo${p.art.plate ? " art-logo-plated" : ""}`}>
             {p.art.plate ? (
               <span className="plate">

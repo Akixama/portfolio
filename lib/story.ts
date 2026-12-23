@@ -59,8 +59,8 @@ export const MONTHS: Month[] = [
     label: "August 2026",
     title: "Reading behaviour, not scores",
     note: "Rugout looks at a token's holders as a pattern of behaviour, so you can tell a real crowd from one person running ten wallets. The first thing I built that answered a question nobody else was answering.",
-    stack: ["TypeScript", "Next.js", "Solana"],
-    shot: { src: "/projects/rugout.svg", fit: "logo" },
+    stack: ["JavaScript", "Solana RPC"],
+    shot: { src: "/shots/rugout.webp", fit: "draw" },
     slugs: ["rugout"],
   },
   {
@@ -79,8 +79,8 @@ export const MONTHS: Month[] = [
     label: "October 2026",
     title: "Work somebody depends on",
     note: "Shelter Rock went live: a church's public site, its member records and its Sunday messaging. The first project where my mistake would cost someone else their morning.",
-    stack: ["TypeScript", "Next.js", "Supabase"],
-    shot: { src: "/projects/shelter-rock.png", fit: "logo", plate: true },
+    stack: ["Next.js", "Cloudflare", "Drizzle"],
+    shot: { src: "/shots/shelter-rock.webp", fit: "draw" },
     slugs: ["shelter-rock"],
   },
   {
@@ -90,7 +90,7 @@ export const MONTHS: Month[] = [
     title: "Building the hard thing on purpose",
     note: "Salvo, a chain with a block every ten milliseconds, built from the Gatling paper. Oryn, a trading bot people ran against a live market.",
     stack: ["Rust", "sBPF", "TypeScript"],
-    shot: { src: "/projects/salvo.svg", fit: "logo" },
+    shot: { src: "/shots/salvo.webp", fit: "draw" },
     slugs: ["salvo", "oryn"],
   },
   {

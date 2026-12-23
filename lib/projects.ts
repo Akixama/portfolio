@@ -44,6 +44,11 @@ export type Project = {
     plate?: boolean;
   };
   featured: boolean;
+  /** The slab's own colour, lifted from the product, and what is legible printed on it. */
+  color: string;
+  on: string;
+  /** What the page turns while this slab is in hand. Always light enough for ink type. */
+  ground: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -65,8 +70,11 @@ export const PROJECTS: Project[] = [
     stack: ["Next.js", "Supabase", "Paystack", "TypeScript"],
     caveat: "Client work, so the code is private. The product is open to anyone.",
     kind: "client",
-    art: { src: "/projects/becoming.png", fit: "cover", position: "center 34%" },
+    art: { src: "/shots/becoming.webp", fit: "cover", position: "center top" },
     featured: true,
+    color: "#f0d3ae",
+    on: "#1d4433",
+    ground: "#f4e2cb",
   },
   {
     slug: "shelter-rock",
@@ -87,8 +95,11 @@ export const PROJECTS: Project[] = [
     caveat:
       "Every message needs its own unchecked-by-default permission, and a provider accepting a message is not proof it arrived. Failed sends wait for staff rather than retrying on their own.",
     kind: "client",
-    art: { src: "/projects/shelter-rock.png", fit: "logo", plate: true },
+    art: { src: "/shots/shelter-rock.webp", fit: "cover", position: "left top" },
     featured: true,
+    color: "#0c6f7c",
+    on: "#ffffff",
+    ground: "#a9d2d3",
   },
   {
     slug: "noxxmint",
@@ -111,6 +122,9 @@ export const PROJECTS: Project[] = [
     kind: "product",
     art: { src: "/projects/noxxmint.svg", fit: "logo" },
     featured: true,
+    color: "#161616",
+    on: "#f4f2ed",
+    ground: "#c9c7c1",
   },
   {
     slug: "onchain-wrapped",
@@ -130,8 +144,11 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Next.js", "Solana RPC"],
     chain: "Solana",
     kind: "product",
-    art: { src: "/projects/onchain-wrapped.png", fit: "cover" },
+    art: { src: "/shots/onchain-wrapped.webp", fit: "cover", position: "center top" },
     featured: true,
+    color: "#8b3fd6",
+    on: "#ffffff",
+    ground: "#d9bff0",
   },
   {
     slug: "salvo",
@@ -153,8 +170,11 @@ export const PROJECTS: Project[] = [
     caveat:
       "The chain runs on a machine I turn on. If the site says Connecting, it is off, and the numbers will not move.",
     kind: "product",
-    art: { src: "/projects/salvo.svg", fit: "logo" },
+    art: { src: "/shots/salvo.webp", fit: "cover", position: "center top" },
     featured: true,
+    color: "#f59a1f",
+    on: "#161616",
+    ground: "#f9cf95",
   },
   {
     slug: "airbag",
@@ -167,16 +187,20 @@ export const PROJECTS: Project[] = [
       "Get paid from the USDC pool if you are liquidated",
       "Read the pool's size and exposure before you buy",
     ],
-    status: "live",
+    status: "beta",
     url: "https://airbag-cover.vercel.app",
     repo: "airbag",
     shipped: "2026-12",
     stack: ["Solidity", "TypeScript", "Keeper"],
     chain: "Elysium",
-    caveat: "Cover only pays on liquidation. A losing position you close yourself is not covered.",
+    caveat:
+      "A preview for now: the market prices are real, but the cover, the pool and the payouts on the site are sample data until it launches. Cover only pays on liquidation. A losing position you close yourself is not covered.",
     kind: "product",
-    art: { src: "/projects/airbag.png", fit: "cover" },
+    art: { src: "/shots/airbag.webp", fit: "cover", position: "left top" },
     featured: true,
+    color: "#f7cf1d",
+    on: "#161616",
+    ground: "#f8e48c",
   },
   {
     slug: "oryn",
@@ -198,6 +222,9 @@ export const PROJECTS: Project[] = [
     caveat: "Private beta. The board goes down when the node behind it does.",
     kind: "product",
     featured: false,
+    color: "#d8452b",
+    on: "#ffffff",
+    ground: "#f1b3a4",
   },
   {
     slug: "leanpad",
@@ -219,8 +246,11 @@ export const PROJECTS: Project[] = [
     caveat:
       "Open on mainnet and still being hardened. A proof covers what it states and nothing more.",
     kind: "research",
-    art: { src: "/projects/leanpad.png", fit: "cover" },
+    art: { src: "/shots/leanpad.webp", fit: "cover", position: "left top" },
     featured: false,
+    color: "#2fa968",
+    on: "#0d1f15",
+    ground: "#aeddbf",
   },
   {
     slug: "rugout",
@@ -240,8 +270,11 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Solana RPC", "Data UX"],
     chain: "Solana",
     kind: "product",
-    art: { src: "/projects/rugout.svg", fit: "logo" },
+    art: { src: "/shots/rugout.webp", fit: "cover", position: "left top" },
     featured: false,
+    color: "#d3f84a",
+    on: "#161616",
+    ground: "#e4f5a2",
   },
 ];
 
@@ -267,3 +300,8 @@ export const STATUS_MOVES: Record<Status, boolean> = {
   beta: true,
   building: true,
 };
+
+/** The six on the home page, in the order they pile up. */
+export const DECK = ["becoming", "shelter-rock", "salvo", "onchain-wrapped", "rugout", "airbag"].map(
+  (s) => PROJECTS.find((p) => p.slug === s)!,
+);

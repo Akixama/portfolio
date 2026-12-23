@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShipBadge } from "./Indicators";
 
 const NAV = [
-  { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
-  { href: "/log", label: "Ship log" },
   { href: "/about", label: "About" },
+  { href: "/log", label: "Ship log" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /** A crescent: a bone disc with the ground cut out of it. Nothing else on the site is round. */
@@ -25,17 +24,8 @@ function LogoMark() {
   );
 }
 
-export function Header({
-  workCount,
-  shipLabel,
-  shipMoving,
-}: {
-  workCount: number;
-  shipLabel: string;
-  shipMoving: boolean;
-}) {
+export function Header() {
   const path = usePathname();
-  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
     <header className="header">
@@ -44,36 +34,17 @@ export function Header({
           <LogoMark />
           Aki
         </Link>
-
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}>
+            <Link
+              key={n.href}
+              href={n.href}
+              aria-current={path.startsWith(n.href) ? "page" : undefined}
+            >
               {n.label}
-              {n.href === "/work" && <span className="count">{workCount}</span>}
             </Link>
           ))}
         </nav>
-
-        <div className="header-right">
-          <span className="hide-sm">
-            <ShipBadge label={shipLabel} moving={shipMoving} />
-          </span>
-          <Link
-            href="https://github.com/Akixama"
-            target="_blank"
-            rel="noopener"
-            className="chip"
-            aria-label="GitHub"
-          >
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.37C3.8 14.3 3.33 12.9 3.33 12.9c-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" />
-            </svg>
-            <span className="hide-sm">GitHub</span>
-          </Link>
-          <Link href="/contact" className="btn btn-accent">
-            Get in touch
-          </Link>
-        </div>
       </div>
     </header>
   );
@@ -82,11 +53,15 @@ export function Header({
 export function Footer({ asOf, live }: { asOf: string; live: boolean }) {
   return (
     <footer className="footer">
+      <div className="wrap foot-top">
+        <Link href="/contact" className="foot-big">
+          What are we building?
+        </Link>
+      </div>
       <div className="wrap footer-in">
         <div>
-          <div style={{ color: "var(--text-2)" }}>Aki, Alli Anjolaoluwa</div>
-          <div style={{ marginTop: 4 }}>Full stack and onchain. Available for work.</div>
-          <div className="mono" style={{ marginTop: 10, fontSize: 12 }}>
+          <div>Alli Anjolaoluwa, Aki</div>
+          <div>
             {live ? "Numbers read live from GitHub" : "Numbers as of"}{" "}
             {new Date(asOf).toLocaleString("en-GB", {
               day: "numeric",

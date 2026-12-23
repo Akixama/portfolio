@@ -1,3 +1,5 @@
+import { bySlug } from "@/lib/projects";
+
 /**
  * The picture for a project with no artwork of its own.
  *
@@ -52,22 +54,22 @@ export function ProjectMark({
     <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(244,242,237,0.16)" />
-          <stop offset="100%" stopColor="rgba(244,242,237,0.05)" />
+          <stop offset="0%" stopColor="rgba(255,255,255,0.95)" />
+          <stop offset="100%" stopColor="rgba(255,255,255,0.6)" />
         </linearGradient>
       </defs>
 
-      <rect width={w} height={h} fill="var(--ink)" />
+      <rect width={w} height={h} fill={bySlug(slug)?.color ?? "var(--text)"} />
 
       {paths.map((d, i) => (
-        <path key={i} d={d} stroke="rgba(244,242,237,0.07)" strokeWidth="0.9" fill="none" />
+        <path key={i} d={d} stroke="rgba(255,255,255,0.22)" strokeWidth="0.9" fill="none" />
       ))}
 
       <text
         x={tx}
         y={ty}
         fill={`url(#${gid})`}
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fontFamily="var(--font-bricolage), sans-serif"
         fontSize={h * 0.74}
         fontWeight="600"
         letterSpacing={-h * 0.038}

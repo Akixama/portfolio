@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getSnapshot } from "@/lib/github";
 import { buildView } from "@/lib/view";
 import { PROJECTS, bySlug, STATUS_LABEL } from "@/lib/projects";
-import { PageHero, BigNumbers, Panel } from "@/components/PageHero";
+import { PageHero, Panel } from "@/components/PageHero";
 import { StatusPill, Indicator } from "@/components/Indicators";
 import { ProjectArt } from "@/components/ProjectArt";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -78,16 +78,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 sizes="(max-width: 1040px) 100vw, 440px"
               />
             </div>
-            <BigNumbers
-              items={[
-                { v: monthLabel(p.shipped), label: "shipped" },
-                {
-                  v: pushedAt[p.slug] ? ago(pushedAt[p.slug]) : p.repo ? "not yet" : "private",
-                  label: "last push",
-                },
-                { v: p.stack.length, label: "in the stack" },
-              ]}
-            />
           </div>
         }
       >
