@@ -53,7 +53,7 @@ export default async function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Six months, nine products."
-        sub="I started this year reading the Rust book. I am ending it with a chain that does a block every 10 ms, a proof checker standing between a quote and a wallet, and a product taking card payments from real customers."
+        sub="I started this year reading the Rust book. I am ending it with a chain that does a block every 10 ms, a proof checker standing between a quote and a wallet, and a live product that has its first paying customer."
       >
         <Link href="/work" className="btn btn-accent btn-lg">
           See the work

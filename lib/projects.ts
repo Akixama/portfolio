@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "becoming",
     name: "Becoming",
-    line: "A 31-day program people pay for and walk through a day at a time.",
+    line: "A paid 31-day program you walk through a day at a time.",
     detail:
       "The First 31 Days of Becoming is a guided personal-growth programme by Becoming with Adeola Azaria. Someone pays once, gets an account, and is walked through one day at a time with their progress kept between sessions. Payment runs through Paystack because the audience is Nigerian, and everything behind it sits on Supabase.",
     does: [

@@ -23,7 +23,7 @@ export default function Home() {
       <section className="me">
         <Fill>
           My name is Alli Anjolaoluwa. Everyone calls me Aki. In June I was reading the Rust book.
-          Since then I&rsquo;ve built <Link href="/work/becoming">a program people pay for</Link>,{" "}
+          Since then I&rsquo;ve built <Link href="/work/becoming">a paid program for a client</Link>,{" "}
           <Link href="/work/shelter-rock">a church&rsquo;s whole website</Link> and{" "}
           <Link href="/work/salvo">a chain with a block every ten milliseconds</Link>. I make the
           part you touch and everything underneath it.
