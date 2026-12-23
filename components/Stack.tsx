@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type * as THREE_NS from "three";
 import { CHRONO } from "@/lib/projects";
+import { setGround } from "@/lib/ground";
 
 /**
  * A full stack developer, so: a stack. Nine slabs, oldest at the bottom, each printed with a
@@ -23,12 +24,6 @@ const W = 4.7;
 const H = 0.62;
 const D = 3.0;
 const BONE = "";
-
-const setGround = (c: string) => {
-  const s = document.documentElement.style;
-  if (c) s.setProperty("--ground", c);
-  else s.removeProperty("--ground");
-};
 
 export function Stack() {
   const host = useRef<HTMLDivElement>(null);

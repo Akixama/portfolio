@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 const NAV = [
   { href: "/work", label: "Work" },
@@ -10,30 +11,18 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** A crescent: a bone disc with the ground cut out of it. Nothing else on the site is round. */
-function LogoMark() {
-  return (
-    <svg className="logo-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-      <mask id="aki-crescent">
-        <rect width="18" height="18" fill="black" />
-        <circle cx="9" cy="9" r="8" fill="white" />
-        <circle cx="13.2" cy="6.4" r="6.4" fill="black" />
-      </mask>
-      <rect width="18" height="18" fill="var(--text)" mask="url(#aki-crescent)" />
-    </svg>
-  );
-}
-
 export function Header() {
   const path = usePathname();
 
   return (
     <header className="header">
       <div className="wrap header-in">
-        <Link href="/" className="logo" aria-label="Aki, home">
-          <LogoMark />
-          Aki
-        </Link>
+        <div className="logo">
+          <ThemeSwitch />
+          <Link href="/" aria-label="Aki, home">
+            Aki
+          </Link>
+        </div>
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (
             <Link

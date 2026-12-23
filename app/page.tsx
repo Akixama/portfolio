@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Stack } from "@/components/Stack";
+import { Deck } from "@/components/Deck";
 import { Fill } from "@/components/Fill";
 import { DECK, PROJECTS } from "@/lib/projects";
-import { monthLabel, word } from "@/lib/format";
+import { word } from "@/lib/format";
 
 export default function Home() {
   const rest = PROJECTS.filter((p) => !DECK.includes(p));
@@ -33,44 +33,7 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="deck" aria-label="Selected work">
-        {DECK.map((p, i) => (
-          <article
-            className="dk"
-            key={p.slug}
-            style={{ "--i": i, background: p.color, color: p.on } as React.CSSProperties}
-          >
-            <header className="dk-top">
-              <h2>{p.name}</h2>
-              <span>{monthLabel(p.shipped)}</span>
-            </header>
-            <div className="dk-body">
-              <div className="dk-words">
-                <p>{p.line}</p>
-                <div className="dk-links">
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="dk-btn"
-                      style={{ background: p.on, color: p.color }}
-                    >
-                      Open {p.name}
-                    </a>
-                  )}
-                  <Link href={`/work/${p.slug}`} className="go">
-                    How it works
-                  </Link>
-                </div>
-              </div>
-              <Link href={`/work/${p.slug}`} className="dk-pic" tabIndex={-1} aria-hidden="true">
-                <Image src={p.art!.src} alt="" fill sizes="(max-width: 860px) 92vw, 58vw" style={{ objectPosition: p.art!.position }} />
-              </Link>
-            </div>
-          </article>
-        ))}
-      </section>
+      <Deck />
 
       <p className="under">
         Under those, {word(rest.length)} more:{" "}

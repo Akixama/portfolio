@@ -33,7 +33,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     // The font variable goes on <html>, because globals.css builds --font from it in :root.
-    <html lang="en" className={bricolage.variable}>
+    <html lang="en" className={bricolage.variable} suppressHydrationWarning>
+      <head>
+        {/* Before the first paint, so a dark visit never flashes light. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`,
+          }}
+        />
+      </head>
       <body>
         <Header />
         <main>
