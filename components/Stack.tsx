@@ -11,8 +11,12 @@ import { CHRONO } from "@/lib/projects";
  * product's name and carrying that product's front page on its top face. They are real bodies.
  * Grab one, throw it, pull one out from the middle. A click without a drag opens the project.
  *
- * The plain list underneath is what the server sends. It stays for keyboards, screen readers
- * and any browser without WebGL; the 3D version only takes over once it has actually started.
+ * Drawn with WebGL where there is some. Where there is not (hardware acceleration switched off,
+ * a blocked driver), the same slabs, physics and camera are drawn as CSS 3D boxes instead, so
+ * the pile can still be knocked over.
+ *
+ * The plain list is what the server sends. It stays for keyboards and screen readers, and only
+ * shows itself if neither version has started after a few seconds.
  */
 
 const W = 4.7;
@@ -50,18 +54,31 @@ export function Stack() {
       await document.fonts.load(`800 60px ${family}`).catch(() => {});
       if (dead) return;
 
-      let renderer: THREE_NS.WebGLRenderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      } catch {
-        return; // no WebGL: the list stays
+      const probe = document.createElement("canvas").getContext("webgl2");
+      probe?.getExtension("WEBGL_lose_context")?.loseContext();
+      let gl: THREE_NS.WebGLRenderer | null = null;
+      if (probe) {
+        try {
+          gl = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch {
+          gl = null;
+        }
       }
+      const css = gl ? null : await import("three/examples/jsm/renderers/CSS3DRenderer.js");
+      if (dead) {
+        gl?.dispose();
+        return;
+      }
+      const flatR = css ? new css.CSS3DRenderer() : null;
+      const view = (gl ?? flatR)!;
 
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      el.appendChild(renderer.domElement);
+      if (gl) {
+        gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+        gl.shadowMap.enabled = true;
+        gl.shadowMap.type = THREE.PCFSoftShadowMap;
+      }
+      el.appendChild(view.domElement);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
@@ -86,7 +103,7 @@ export function Stack() {
 
       /* ---------- printing ---------- */
 
-      const aniso = renderer.capabilities.getMaxAnisotropy();
+      const aniso = gl?.capabilities.getMaxAnisotropy() ?? 1;
       const paint = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => {
         const cv = document.createElement("canvas");
         cv.width = w;
@@ -97,6 +114,39 @@ export function Stack() {
         t.anisotropy = aniso;
         return t;
       };
+
+      /** One slab as six flat faces, lit by hand: the top catches the light, the sides do not. */
+      const PX = 100;
+      const boxFaces = (p: (typeof CHRONO)[number], into: THREE_NS.Object3D) => {
+        if (!css) return;
+        const face = (w: number, h: number, light: number, at: number[], turn: number[]) => {
+          const d = document.createElement("div");
+          d.className = "st-face";
+          d.style.width = `${w * PX + 1}px`;
+          d.style.height = `${h * PX + 1}px`;
+          d.style.color = p.on;
+          d.style.background = `color-mix(in srgb, ${p.color} ${100 - Math.abs(light)}%, ${light < 0 ? "black" : "white"})`;
+          const o = new css.CSS3DObject(d);
+          o.scale.setScalar(1 / PX);
+          o.position.set(at[0], at[1], at[2]);
+          o.rotation.set(turn[0], turn[1], 0);
+          into.add(o);
+          return d;
+        };
+        const q = Math.PI / 2;
+        face(W, H, 0, [0, 0, D / 2], [0, 0]).textContent = p.name;
+        face(W, H, -14, [0, 0, -D / 2], [0, Math.PI]).textContent = p.name;
+        face(D, H, -20, [W / 2, 0, 0], [0, q]);
+        face(D, H, -8, [-W / 2, 0, 0], [0, -q]);
+        face(W, D, -26, [0, -H / 2, 0], [q, 0]);
+        const lid = face(W, D, 10, [0, H / 2, 0], [-q, 0]);
+        if (p.art?.src.startsWith("/shots")) {
+          const pic = document.createElement("i");
+          pic.style.backgroundImage = `url(${p.art.src})`;
+          lid.append(pic);
+        }
+      };
+      const shades: { o: THREE_NS.Object3D; d: HTMLElement }[] = [];
 
       const geo = new RoundedBoxGeometry(W, H, D, 4, 0.07);
       const trash: { dispose(): void }[] = [geo, floor.geometry, floor.material as THREE_NS.Material];
@@ -139,7 +189,7 @@ export function Stack() {
         const lid = new THREE.MeshStandardMaterial({ map: top, roughness: 0.5 });
         trash.push(front, top, flat, face, lid);
 
-        if (p.art?.src.startsWith("/shots")) {
+        if (gl && p.art?.src.startsWith("/shots")) {
           const img = new Image();
           img.onload = () => {
             const c = (top.image as HTMLCanvasElement).getContext("2d")!;
@@ -166,6 +216,15 @@ export function Stack() {
         mesh.castShadow = mesh.receiveShadow = true;
         mesh.userData.i = i;
         scene.add(mesh);
+        if (css) {
+          boxFaces(p, mesh);
+          const d = document.createElement("div");
+          d.className = "st-shade";
+          const o = new css.CSS3DObject(d);
+          o.scale.setScalar(1 / PX);
+          scene.add(o);
+          shades.push({ o, d });
+        }
 
         const body = new CANNON.Body({
           mass: 2,
@@ -201,7 +260,8 @@ export function Stack() {
         const h = el.clientHeight;
         if (!w || !h) return;
         small = w < 860;
-        renderer.setSize(w, h, false);
+        if (gl) gl.setSize(w, h, false);
+        else flatR!.setSize(w, h);
         camera.aspect = w / h;
         const dist = small ? Math.max(27, 15.5 / camera.aspect) : Math.max(18.5, 27 / camera.aspect);
         camera.position.set(0, small ? 7.4 : 5.6, dist);
@@ -424,7 +484,14 @@ export function Stack() {
           const q = it.body.quaternion;
           it.mesh.quaternion.set(q.x, q.y, q.z, q.w);
         }
-        renderer.render(scene, camera);
+        shades.forEach(({ o, d }, i) => {
+          const m = items[i].mesh;
+          const yaw = new THREE.Euler().setFromQuaternion(m.quaternion, "YXZ").y;
+          o.position.set(m.position.x + 0.35, 0.005, m.position.z - 0.25);
+          o.rotation.set(-Math.PI / 2, 0, yaw);
+          d.style.opacity = String(Math.max(0, 0.34 - m.position.y * 0.16));
+        });
+        view.render(scene, camera);
       };
 
       const ro = new ResizeObserver(size);
@@ -455,11 +522,11 @@ export function Stack() {
         window.removeEventListener("pointerup", drop);
         window.removeEventListener("pointercancel", drop);
         trash.forEach((t) => t.dispose());
-        renderer.dispose();
-        renderer.domElement.remove();
+        gl?.dispose();
+        view.domElement.remove();
         setGround(BONE);
       };
-    })();
+    })().catch(() => {}); // a failed download leaves the list, which then shows itself
 
     return () => {
       dead = true;

@@ -1304,9 +1304,30 @@ select.input { font-family: var(--font); cursor: pointer; }
   font-weight: 700;
   letter-spacing: -0.03em;
 }
+/* Held back while the pile loads, so nobody sees a flat version flash past first. */
+.st-list { animation: stLate 300ms var(--ease) 12s both; }
+@keyframes stLate { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+
+/* The same slabs without WebGL. */
+.st-face {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  pointer-events: none;
+  backface-visibility: hidden;
+  border-radius: 4px;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.st-face i { position: absolute; inset: 20px; border-radius: 6px; background-size: cover; background-position: top; }
+.st-shade { width: 470px; height: 300px; pointer-events: none; background: #161513; border-radius: 12px; box-shadow: 0 0 40px 20px #161513; }
+
 /* The 3D pile has taken over: the list stays reachable by keyboard and screen reader, and a
    focused entry shows itself. */
-.st-hidden { pointer-events: none; }
+.st-hidden { pointer-events: none; animation: none; opacity: 1; }
 .st-hidden a { position: absolute; right: 0; top: 0; width: 100%; opacity: 0; }
 .st-hidden a:focus-visible { opacity: 1; }
 

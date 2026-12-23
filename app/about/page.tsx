@@ -117,7 +117,7 @@ export default async function AboutPage() {
             <div className="tick">
               <Indicator status="beta" />
               <span>
-                Beta means beta. Noxxmint, Oryn, Leanpad and Airbag are open, and each one says on its own
+                Beta means beta. Noxxmint, Leanpad and Airbag are open, and each one says on its own
                 page which part is still being hardened.
               </span>
             </div>

@@ -130,7 +130,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div>
               {STATUS_LABEL[p.status]}
               {p.status === "live" && ", open to anyone right now"}
-              {p.status === "beta" && ", open but still being hardened"}
+              {p.status === "beta" && !p.url && ", offline right now"}
+              {p.status === "beta" && p.url && ", open but still being hardened"}
               {p.status === "building" && ", not finished yet"}
             </div>
             <div>Shipped</div>
@@ -173,7 +174,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   {p.url.replace(/^https?:\/\//, "")}
                 </a>
               ) : (
-                "Nothing to open yet."
+                "Offline right now."
               )}
             </div>
           </div>
