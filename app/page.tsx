@@ -15,7 +15,7 @@ export default function Home() {
           <h1>
             I&rsquo;m Aki, <span>a full stack</span> <span>developer.</span>
           </h1>
-          <p>That&rsquo;s the stack. Go on, knock it over.</p>
+          <p>That&rsquo;s the stack. Open one, or knock it over.</p>
         </div>
         <Stack />
       </section>
