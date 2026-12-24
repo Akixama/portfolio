@@ -12,7 +12,7 @@ const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: [
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aki-portfolio-kappa.vercel.app"),
+  metadataBase: new URL("https://anjola.org"),
   title: {
     default: "Aki, full stack developer",
     template: "%s · Aki",
