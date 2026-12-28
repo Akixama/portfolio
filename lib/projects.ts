@@ -177,6 +177,32 @@ export const PROJECTS: Project[] = [
     ground: "#f9cf95",
   },
   {
+    slug: "chaindrop",
+    name: "Chaindrop",
+    line: "Files that live inside Solana, open now or sealed until a date you pick.",
+    detail:
+      "Your browser cuts a file into small pieces and writes each one into its own Solana transaction. Anyone with the link can rebuild it and check that nothing changed. A file can also be sealed: it is encrypted first, and the key is one a public network only publishes at the time you chose, so nobody can open it early, me included. There is no server holding the files and no program of my own on the chain.",
+    does: [
+      "Drop a file and share it with one link",
+      "Seal a file until a date, up to a year away",
+      "Lock a message for 15 seconds on the home page, with no wallet",
+    ],
+    status: "live",
+    url: "https://chaindrop.cc",
+    repo: "chaindrop",
+    shipped: "2026-12",
+    stack: ["TypeScript", "React", "Solana", "drand"],
+    chain: "Solana",
+    caveat:
+      "Drops are public and cannot be deleted from the chain. Uploads cost real SOL, about 0.0017 for a megabyte.",
+    kind: "product",
+    art: { src: "/shots/chaindrop.webp", fit: "cover", position: "center top" },
+    featured: true,
+    color: "#ff6a45",
+    on: "#161616",
+    ground: "#ffc7b5",
+  },
+  {
     slug: "airbag",
     name: "Airbag",
     line: "Liquidation cover for perps. Pay by the hour, get paid if you blow up.",
@@ -302,7 +328,7 @@ export const STATUS_MOVES: Record<Status, boolean> = {
   building: true,
 };
 
-/** The six on the home page, in the order they pile up. */
-export const DECK = ["becoming", "shelter-rock", "salvo", "onchain-wrapped", "rugout", "airbag"].map(
+/** The seven on the home page, in the order they pile up. */
+export const DECK = ["becoming", "shelter-rock", "salvo", "onchain-wrapped", "chaindrop", "rugout", "airbag"].map(
   (s) => PROJECTS.find((p) => p.slug === s)!,
 );

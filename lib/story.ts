@@ -101,7 +101,7 @@ export const MONTHS: Month[] = [
     note: "Becoming, a 31-day programme built for a client, went live and got its first paying customer. Leanpad has Lean 4 discharge a proof before a wallet is ever asked to sign.",
     stack: ["TypeScript", "Next.js", "Lean 4", "Solana"],
     shot: { src: "/projects/becoming.png", fit: "cover", position: "center 30%" },
-    slugs: ["becoming", "leanpad", "noxxmint", "onchain-wrapped", "airbag"],
+    slugs: ["becoming", "leanpad", "noxxmint", "onchain-wrapped", "chaindrop", "airbag"],
   },
 ];
 

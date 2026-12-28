@@ -22,8 +22,8 @@ import { setGround } from "@/lib/ground";
 const N = DECK.length;
 /** Share of each step spent resting on the landed card, so there is time to read it. */
 const REST = 0.42;
-/** Which way each card comes in turning, and how crooked it is left. */
-const LEAN = [-2.2, 2.6, -1.7, 2.9, -2.5, 1.8];
+/** Which way each card comes in turning, and how crooked it is left. One per card in DECK. */
+const LEAN = [-2.2, 2.6, -1.7, 2.9, -2.5, 1.8, -2.1];
 
 /** Write a style only when it changed: most cards are at rest on any given frame. */
 const seen = new WeakMap<HTMLElement, Record<string, string>>();

@@ -25,7 +25,7 @@ const FAQ = [
     a: "Yes, and you can check. Most projects here link to their own public repo, with the commit history. The two client projects, Becoming and Shelter Rock, have private repos because they belong to clients, and their cards say so rather than quietly linking somewhere else.",
   },
   {
-    q: "Why only nine things?",
+    q: "Why only ten things?",
     a: "Because a long list is not the same as a strong one. The practice repos, the prototypes that never left a demo ledger, the weekend jokes and the ideas another project replaced are all off this site. What is left is what someone can open or read the code of, and judge.",
   },
   {
@@ -52,7 +52,7 @@ export default async function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Six months, nine products."
+        title="Six months, ten products."
         sub="I started this year reading the Rust book. I am ending it with a chain that does a block every 10 ms, a proof checker standing between a quote and a wallet, and a live product that has its first paying customer."
       >
         <Link href="/work" className="btn btn-accent btn-lg">
@@ -138,7 +138,7 @@ export default async function AboutPage() {
             <div className="tick">
               <Dash />
               <span>
-                This is nine projects, not everything I have written. The rest is on GitHub if you
+                This is ten projects, not everything I have written. The rest is on GitHub if you
                 want to go looking.
               </span>
             </div>

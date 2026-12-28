@@ -8,7 +8,7 @@ import { setGround } from "@/lib/ground";
 import { drawCover, drawFacts, drawPicture, drawSpine } from "@/lib/print";
 
 /**
- * A full stack developer, so: a stack. Nine books, oldest at the bottom, one per product. They
+ * A full stack developer, so: a stack. Ten books, oldest at the bottom, one per product. They
  * are real bodies: grab one, throw it, pull one out from the middle. Hovering slides a book out
  * towards you. Clicking takes it off the pile, turns it to face you and opens the cover, with
  * the project printed on the pages; closing puts it back where it was.
