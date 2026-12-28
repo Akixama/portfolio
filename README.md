@@ -1,23 +1,30 @@
 # Portfolio
 
-The site at [aki-portfolio-kappa.vercel.app](https://aki-portfolio-kappa.vercel.app).
+The site at [anjola.org](https://anjola.org).
 
-Ten products, most of them live. Near-black ground, bone type, and no accent colour of its own:
-the only colour on the page comes from each project's own artwork.
+Ten products, most of them live. Dark ink on bone, with a moon that switches it to dark, and no
+accent colour of its own: the colour comes from the projects, and the page turns to match
+whichever one is in hand.
 
-## The hero is the work
+## The hero is a stack
 
-Five columns of real product artwork drift past behind the headline, two going up and three
-going down, each at its own speed so they never line up twice. Each column holds its tiles twice
-over, so the loop closes without a seam. An elliptical scrim sits over it, dense behind the words
-and thin at the corners, which is what keeps the headline clean while the work stays plainly
-visible. No canvas, no generated graphics.
+A full stack developer, so: a stack of books, one per project, oldest at the bottom. They have
+real physics, so you can grab one, throw it or knock the pile over. Clicking a book turns it to
+face you and opens it, with the project printed on the pages.
 
-A project with no artwork of its own gets a typographic mark instead: its name set very large in
-bone at low opacity, cropped by the frame, over a field of hairlines. How many lines and where
-the name sits are seeded from the slug, so each one differs and each one is stable. A logo that
-carries a pale background of its own, like the church's, sits on a small plate so the light reads
-as a card rather than a hole in the page.
+It is drawn with three.js and cannon-es. Without WebGL, the same books are drawn with CSS 3D. A
+plain list of links sits underneath for keyboards and screen readers, and shows itself if neither
+version starts.
+
+Below it, seven of the projects land as cards on a pile as you scroll. `DECK` in
+`lib/projects.ts` picks them, and `LEAN` in `components/Deck.tsx` needs one value for each.
+
+## Project pictures
+
+Each project uses its own artwork or a screenshot. One with neither gets a typographic mark: its
+name set very large in bone at low opacity, cropped by the frame, over a field of hairlines. How
+many lines and where the name sits are seeded from the slug, so each one differs and each one is
+stable.
 
 ## Live numbers
 
