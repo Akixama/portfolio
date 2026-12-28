@@ -31,8 +31,12 @@ export function ContactForm() {
         method: "POST",
         headers: { Accept: "application/json" },
         body,
+        // FormSubmit sometimes never answers, and people were left staring at "Sending".
+        signal: AbortSignal.timeout(20_000),
       });
-      if (!res.ok) throw new Error("send failed");
+      // It answers 200 even when it refuses the message, so the reply has to say it worked.
+      const reply = await res.json();
+      if (!res.ok || String(reply.success) !== "true") throw new Error("send failed");
       setStatus("sent");
       setName("");
       setEmail("");
@@ -121,11 +125,11 @@ export function ContactForm() {
           )}
           {status === "error" && (
             <>
-              <Indicator status="beta" /> That did not send. Email{" "}
+              <Indicator status="beta" /> That may not have reached me. Try again, or email{" "}
               <a href="mailto:allianjola@gmail.com" className="accent">
                 allianjola@gmail.com
               </a>{" "}
-              directly and it will reach me.
+              directly.
             </>
           )}
         </p>
