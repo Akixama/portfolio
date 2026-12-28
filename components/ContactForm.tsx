@@ -125,11 +125,14 @@ export function ContactForm() {
           )}
           {status === "error" && (
             <>
-              <Indicator status="beta" /> That may not have reached me. Try again, or email{" "}
-              <a href="mailto:allianjola@gmail.com" className="accent">
-                allianjola@gmail.com
-              </a>{" "}
-              directly.
+              <Indicator status="beta" />
+              <span>
+                That may not have reached me. Try again, or email{" "}
+                <a href="mailto:allianjola@gmail.com" className="accent">
+                  allianjola@gmail.com
+                </a>{" "}
+                directly.
+              </span>
             </>
           )}
         </p>
