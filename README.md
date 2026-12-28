@@ -45,4 +45,5 @@ npm run dev
 - Not a static export. Server-side reads are what make the numbers real on Vercel.
 - The contact form posts to FormSubmit. No database.
 - `prefers-reduced-motion` is respected throughout.
-- Pushes to `main` deploy automatically.
+- Pushing to `main` does not deploy. Run `npx vercel --prod` from the folder linked to the
+  `aki-portfolio` project on Vercel.
