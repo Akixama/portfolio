@@ -110,7 +110,7 @@ export default async function AboutPage() {
             <div className="tick">
               <Indicator status="live" />
               <span>
-                Every number here is read from GitHub and dated in the footer. Nothing is rounded up
+                Every GitHub number here is read live and dated in the footer. Nothing is rounded up
                 for effect.
               </span>
             </div>
