@@ -10,6 +10,9 @@ import { monthLabel } from "./format";
 type C = CanvasRenderingContext2D;
 type Done = () => void;
 
+/** The cover and the inside page use the same picture, so it is only fetched and unpacked once. */
+const pictures = new Map<string, HTMLImageElement>();
+
 const PAPER = "#f7f2e6";
 const INK = "#1b1916";
 const SOFT = "#5d564b";
@@ -60,11 +63,11 @@ function picture(c: C, p: Project, x: number, y: number, w: number, h: number, r
     c.textAlign = "left";
   }
   c.restore();
-  done();
-  if (!p.art) return;
+  if (!p.art) return done();
 
-  const img = new Image();
-  img.onload = () => {
+  const known = pictures.get(p.art.src);
+  const img = known ?? new Image();
+  const paint = () => {
     const iw = img.naturalWidth || 512;
     const ih = img.naturalHeight || 512;
     const cover = p.art!.fit === "cover";
@@ -75,7 +78,13 @@ function picture(c: C, p: Project, x: number, y: number, w: number, h: number, r
     c.restore();
     done();
   };
-  img.src = p.art.src;
+  if (known?.complete && known.naturalWidth) return paint();
+  if (!known) {
+    img.src = p.art.src;
+    pictures.set(p.art.src, img);
+  }
+  // Unpacked off to the side first, so drawing it does not hold up a frame.
+  img.decode().then(paint, done);
 }
 
 export function drawSpine(c: C, w: number, h: number, p: Project, family: string, done: Done) {

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { flushSync } from "react-dom";
+import { regroundForTheme } from "@/lib/ground";
 
 /**
  * The moon. Click it and the dark spreads out from it; click again and it goes back in.
@@ -16,6 +17,7 @@ export function ThemeSwitch() {
     const apply = () => {
       if (dark) root.dataset.theme = "dark";
       else delete root.dataset.theme;
+      regroundForTheme();
       try {
         localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {

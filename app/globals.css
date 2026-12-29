@@ -72,7 +72,7 @@ html { scroll-behavior: smooth; }
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--ground, var(--bg));
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 16px;
@@ -1453,7 +1453,6 @@ select.input { font-family: var(--font); cursor: pointer; }
 
 /* ---------- the moon ---------- */
 
-[data-theme="dark"] { background: var(--ground-dark, var(--bg)); }
 /* The root paints the ground; one full-page fade is enough. */
 body { background: none !important; transition: none; }
 .moon { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -4px 0 -9px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; transition: transform 420ms var(--ease); }

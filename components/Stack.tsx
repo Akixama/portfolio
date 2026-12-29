@@ -57,10 +57,11 @@ export function Stack() {
     let cleanup = () => {};
 
     (async () => {
-      const [THREE, CANNON, { RoundedBoxGeometry }] = await Promise.all([
+      const [THREE, CANNON, { RoundedBoxGeometry }, { mergeGeometries }] = await Promise.all([
         import("three"),
         import("cannon-es"),
         import("three/examples/jsm/geometries/RoundedBoxGeometry.js"),
+        import("three/examples/jsm/utils/BufferGeometryUtils.js"),
       ]);
       const family = getComputedStyle(document.body).fontFamily;
       await document.fonts.load(`800 60px ${family}`).catch(() => {});
@@ -86,8 +87,10 @@ export function Stack() {
 
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (gl) {
-        gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+        gl.setPixelRatio(Math.min(devicePixelRatio, 1.5));
         gl.shadowMap.enabled = true;
+        // Redrawn only when a book moves, not every time the camera drifts.
+        gl.shadowMap.autoUpdate = false;
         gl.shadowMap.type = THREE.PCFSoftShadowMap;
       }
       el.appendChild(view.domElement);
@@ -98,7 +101,7 @@ export function Stack() {
       const sun = new THREE.DirectionalLight(0xffffff, 2.2);
       sun.position.set(-6, 13, 9);
       sun.castShadow = true;
-      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.mapSize.set(1536, 1536);
       sun.shadow.radius = 7;
       sun.shadow.bias = -0.0004;
       sun.shadow.normalBias = 0.03;
@@ -115,6 +118,7 @@ export function Stack() {
 
       const trash: { dispose(): void }[] = [floor.geometry, floor.material as THREE_NS.Material];
       let dirty = true;
+      let fresh = true; // the shadows need drawing again
 
       /* ---------- binding a book, in either renderer ---------- */
 
@@ -165,6 +169,8 @@ export function Stack() {
           map.anisotropy = aniso;
           draw(c, cv.width, cv.height, () => {
             map.needsUpdate = true;
+            // Sent to the graphics card now, not on the frame where it is first seen.
+            gl!.initTexture(map);
             dirty = true;
           });
           const g = new THREE.PlaneGeometry(w, h);
@@ -179,6 +185,7 @@ export function Stack() {
         o.position.set(...at);
         o.quaternion.copy(turn);
         into.add(o);
+        return o;
       };
 
       /** A flat CSS face, shaded by hand. Only used without WebGL. */
@@ -205,11 +212,19 @@ export function Stack() {
 
       const flatBoard = new RoundedBoxGeometry(W, BOARD, D, 3, 0.03);
       const spineBoard = new RoundedBoxGeometry(W, H, BOARD, 3, 0.03);
+      // The back board and the spine are one piece of cloth, so they are one thing to draw.
+      const back = mergeGeometries([
+        flatBoard.clone().translate(0, -H / 2 + BOARD / 2, 0),
+        spineBoard.clone().translate(0, 0, D / 2 - BOARD / 2),
+      ]);
+      // One plain box throws the shadow for the whole book.
+      const caster = new THREE.BoxGeometry(W - 0.03, H - 0.03, D - 0.03);
+      const unseen = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
       const block = new THREE.BoxGeometry(W - 0.14, H - BOARD * 2, D - BOARD - 0.08);
       const grip = new THREE.BoxGeometry(W, H, D);
       const ghost = new THREE.MeshBasicMaterial({ visible: false });
       const paper = new THREE.MeshStandardMaterial({ color: "#efe7d4", roughness: 0.95 });
-      trash.push(flatBoard, spineBoard, block, grip, ghost, paper);
+      trash.push(flatBoard, spineBoard, back, caster, unseen, block, grip, ghost, paper);
 
       const bind = (p: Project, root: THREE_NS.Object3D) => {
         // The cover turns on the edge it shares with the spine.
@@ -233,13 +248,16 @@ export function Stack() {
           const add = (g: THREE_NS.BufferGeometry, m: THREE_NS.Material, y: number, z: number, to = root) => {
             const b = new THREE.Mesh(g, m);
             b.position.set(0, y, z);
-            b.castShadow = b.receiveShadow = true;
+            b.receiveShadow = true;
             to.add(b);
           };
-          add(flatBoard, cloth, -H / 2 + BOARD / 2, 0);
-          add(spineBoard, cloth, 0, D / 2 - BOARD / 2);
+          add(back, cloth, 0, 0);
           add(block, paper, 0, -BOARD / 2 + 0.03);
           add(flatBoard, cloth, 0, -D / 2, lid);
+          const shade = new THREE.Mesh(caster, unseen);
+          shade.name = "caster";
+          shade.castShadow = true;
+          root.add(shade);
         }
         print(root, W - 0.1, H - 0.08, [0, 0, D / 2 + 0.004], SPINE, 400, true, (c, w, h, done) =>
           drawSpine(c, w, h, p, family, done),
@@ -250,20 +268,24 @@ export function Stack() {
         return lid;
       };
 
-      /** The two inside pages, printed the first time a book is opened. */
+      /**
+       * The two inside pages, printed when a book is first opened. This is several frames' worth of
+       * work, so it is done before the book starts to move, and never while hovering.
+       */
       const typeset = (it: Item) => {
-        if (it.set) return;
-        it.set = true;
         const w = D - 0.14;
         const h = W - 0.14;
-        print(it.root, w, h, [0, H / 2 - BOARD + 0.006, 0], PAGE, 330, false, (c, cw, ch, done) =>
-          drawPicture(c, cw, ch, it.p, family, done),
-        );
-        print(it.lid, w, h, [0, -BOARD / 2 - 0.006, -D / 2], INSIDE, 330, false, (c, cw, ch, done) =>
-          drawFacts(c, cw, ch, it.p, family, done),
+        const res = Math.min(330, 200 * Math.max(1, devicePixelRatio));
+        if (it.pages.length) return;
+        it.pages.push(
+            print(it.lid, w, h, [0, -BOARD / 2 - 0.006, -D / 2], INSIDE, res, false, (c, cw, ch, done) =>
+              drawFacts(c, cw, ch, it.p, family, done),
+            ),
+            print(it.root, w, h, [0, H / 2 - BOARD + 0.006, 0], PAGE, res, false, (c, cw, ch, done) =>
+              drawPicture(c, cw, ch, it.p, family, done),
+            ),
         );
       };
-
       /* ---------- the pile ---------- */
 
       const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -24, 0), allowSleep: true });
@@ -320,7 +342,7 @@ export function Stack() {
           z: r2 * 0.18,
           q: new CANNON.Quaternion().setFromEuler(0, r2 * 0.2 - 0.3, 0),
         };
-        return { p, root, lid, body, home, set: false, peek: 0, ajar: 0 };
+        return { p, root, lid, body, home, pages: [] as THREE_NS.Object3D[], peek: 0, ajar: 0 };
       });
       type Item = (typeof items)[number];
 
@@ -352,7 +374,7 @@ export function Stack() {
         const dx = nx - baseX;
         baseX = nx;
         for (const it of items) it.body.position.x += dx;
-        dirty = true;
+        dirty = fresh = true;
       };
 
       /* ---------- stacking: an animation, so the pile always ends up perfect ---------- */
@@ -422,15 +444,14 @@ export function Stack() {
 
       /* ---------- reading ---------- */
 
-      let reading: { i: number; t0: number; from: THREE_NS.Vector3; q: THREE_NS.Quaternion } | null = null;
+      let reading: { i: number; t0: number; begun: boolean; from: THREE_NS.Vector3; q: THREE_NS.Quaternion } | null = null;
       let closing = { i: -1, from: 0, t0: 0 };
       const FACING = basis([0, -1, 0], [0, 0, 1], [-1, 0, 0]);
 
       // Held up to the camera, a book would throw a shadow over the whole room.
       const shadow = (it: Item, on: boolean) =>
-        it.root.traverse((o) => {
-          const m = o as THREE_NS.Mesh;
-          if (m.isMesh && m.geometry.type !== "PlaneGeometry" && m !== it.root) m.castShadow = on;
+        it.root.children.forEach((o) => {
+          if (o.name === "caster") o.castShadow = on;
         });
 
       const openBook = (i: number) => {
@@ -440,6 +461,7 @@ export function Stack() {
         reading = {
           i,
           t0: performance.now(),
+          begun: false,
           from: it.root.position.clone(),
           q: it.root.quaternion.clone(),
         };
@@ -477,6 +499,8 @@ export function Stack() {
       const swayE = new THREE.Euler();
       const stepRead = (now: number) => {
         if (!reading) return;
+        // The clock starts on the first frame drawn, so time spent printing is not skipped over.
+        if (!reading.begun) Object.assign(reading, { begun: true, t0: now });
         const { root, lid } = items[reading.i];
         const t = still ? 1 : unit((now - reading.t0) / 900);
         const e = easeBoth(t);
@@ -513,7 +537,6 @@ export function Stack() {
       let over = -1;
       let downAt = { x: 0, y: 0, t: 0, far: false };
       let look = { x: 0, y: 0 };
-      let soon: ReturnType<typeof setTimeout> | undefined;
 
       const aim = (x: number, y: number) => {
         const r = el.getBoundingClientRect();
@@ -528,9 +551,6 @@ export function Stack() {
         if (i === over || reading) return;
         over = i;
         dirty = true;
-        // Print the pages while the pointer rests, so opening does not have to wait for them.
-        clearTimeout(soon);
-        if (i >= 0) soon = setTimeout(() => ((dirty = true), typeset(items[i])), 90);
         setGround(i < 0 ? "" : items[i].p.ground);
         el.style.cursor = i < 0 ? "" : "pointer";
         const t = tip.current;
@@ -677,13 +697,14 @@ export function Stack() {
 
         const tx = still ? 0 : look.x * 1.5;
         const ty = still ? 0 : -look.y * 0.6;
-        const drift = Math.abs(tx - cam.x) + Math.abs(ty - cam.y) > 0.002;
+        const drift = Math.abs(tx - cam.x) + Math.abs(ty - cam.y) > 0.006;
         const turning = reading && now - reading.t0 < 1500;
         if (!awake && !building && held < 0 && !dirty && !drift && !sliding && !shutting && !turning) return;
         dirty = false;
 
-        cam.x += (tx - cam.x) * 0.06;
-        cam.y += (ty - cam.y) * 0.06;
+        const ease = 1 - Math.exp(-dt * 3.7);
+        cam.x += (tx - cam.x) * ease;
+        cam.y += (ty - cam.y) * ease;
         camera.position.set(cam.x, eye() + cam.y, camera.position.z);
         camera.lookAt(0, aimAt(), 0);
         camera.updateMatrixWorld();
@@ -710,6 +731,12 @@ export function Stack() {
           o.rotation.set(-Math.PI / 2, 0, yaw);
           d.style.opacity = i === reading?.i ? "0" : String(Math.max(0, 0.34 - m.position.y * 0.16));
         });
+        // The pages inside a shut book are not worth drawing.
+        for (const it of items) for (const o of it.pages) o.visible = it.lid.rotation.x > 0.01;
+        if (gl && (awake || building || held >= 0 || sliding || shutting || turning || fresh)) {
+          gl.shadowMap.needsUpdate = true;
+        }
+        fresh = false;
         view.render(scene, camera);
       };
 
@@ -726,13 +753,20 @@ export function Stack() {
       size();
       build(true);
       // One book is printed ahead, once the pile has landed, to get the first-time work done.
-      soon = setTimeout(() => ((dirty = true), typeset(items[items.length - 1])), 1900);
+      // Get the page material ready while the books are still falling. Otherwise the first book
+      // to open waits a third of a second for it.
+      if (gl) {
+        const map = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+        map.colorSpace = THREE.SRGBColorSpace;
+        const m = new THREE.MeshBasicMaterial({ map });
+        trash.push(map, m);
+        gl.compileAsync(new THREE.Mesh(caster, m), camera, scene).catch(() => {});
+      }
       raf = requestAnimationFrame(frame);
       setReady(true);
 
       cleanup = () => {
         cancelAnimationFrame(raf);
-        clearTimeout(soon);
         seen = false;
         ro.disconnect();
         io.disconnect();
